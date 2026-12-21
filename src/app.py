@@ -140,11 +140,15 @@ def coche(id):
 
 @app.route("/", methods=["GET"])
 def inicio():
-    fotos = ModelUser.todas_fotos(db)
-    
-    images = [img[0] for img in fotos]
-
-    return render_template("inicio.html", images=images)
+    resultado = ModelUser.obtener_coches_con_foto_principal_paginados(
+        db, page=1, per_page=6
+    )
+    coches_inicio = []
+    for coche in resultado["coches"]:
+        coche = list(coche)
+        coche[6] = coche[6].replace("\\\\", "/") if coche[6] else None
+        coches_inicio.append(coche)
+    return render_template("inicio.html", coches=coches_inicio)
 
 @app.route("/catalogo", methods=["GET", "POST"])
 def catalogo():
