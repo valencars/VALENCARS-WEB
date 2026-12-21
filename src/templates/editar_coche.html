@@ -36,15 +36,17 @@
             <!-- Fotos existentes -->
             <div class="md:col-span-2">
                 <h3 class="font-medium mb-2">Fotos actuales:</h3>
-                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2 mb-4">
+                <p class="text-sm text-gray-600 mb-3">Arrastra las fotos para cambiar el orden. La primera será la portada que aparecerá en el catálogo.</p>
+                <p id="orden-estado" class="text-sm text-green-700 mb-3" role="status" aria-live="polite"></p>
+                <div id="fotos-ordenables" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-4">
                     {% for foto in fotos %}
-                    <div class="relative">
-                        <img src="{{ url_for('uploaded_file', filename=foto[2]) }}" class="w-80 h-80 object-cover rounded">
-                        <button type="button" 
-                                onclick="eliminarFoto('{{ foto.0 }}')"
-                                class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center">
-                            ×
-                        </button>
+                    <div class="foto-ordenable relative cursor-move border-2 border-gray-200 rounded-lg p-2 bg-white" data-foto-id="{{ foto[0] }}" draggable="true">
+                        {% if loop.first %}<span class="etiqueta-portada absolute top-3 left-3 z-10 bg-black text-white text-xs font-bold px-2 py-1 rounded">PORTADA</span>{% endif %}
+                        <img src="{{ url_for('uploaded_file', filename=foto[2]) }}" class="w-full h-40 object-cover rounded" alt="Foto del vehículo">
+                        <div class="flex items-center justify-between mt-2">
+                            <span class="text-xs text-gray-500">☰ Arrastrar</span>
+                            <button type="button" onclick="eliminarFoto('{{ foto[0] }}')" class="bg-red-500 hover:bg-red-600 text-white rounded-full w-7 h-7 flex items-center justify-center" aria-label="Eliminar foto">×</button>
+                        </div>
                     </div>
                     {% endfor %}
                 </div>
@@ -75,16 +77,73 @@
 </div>
 
 <script>
+const contenedorFotos = document.getElementById('fotos-ordenables');
+const estadoOrden = document.getElementById('orden-estado');
+let fotoArrastrada = null;
+function actualizarPortada() {
+    if (!contenedorFotos) return;
+    contenedorFotos.querySelectorAll('.foto-ordenable').forEach((tarjeta, indice) => {
+        tarjeta.classList.toggle('border-black', indice === 0);
+        tarjeta.classList.toggle('border-gray-200', indice !== 0);
+        const etiqueta = tarjeta.querySelector('.etiqueta-portada');
+        if (etiqueta) etiqueta.remove();
+        if (indice === 0) {
+            const badge = document.createElement('span');
+            badge.className = 'etiqueta-portada absolute top-3 left-3 z-10 bg-black text-white text-xs font-bold px-2 py-1 rounded';
+            badge.textContent = 'PORTADA';
+            tarjeta.appendChild(badge);
+        }
+    });
+}
+if (contenedorFotos) {
+    contenedorFotos.addEventListener('dragstart', (event) => {
+        const tarjeta = event.target.closest('.foto-ordenable');
+        if (!tarjeta) return;
+        fotoArrastrada = tarjeta;
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', tarjeta.dataset.fotoId);
+        tarjeta.classList.add('opacity-40');
+    });
+    contenedorFotos.addEventListener('dragover', (event) => {
+        event.preventDefault();
+        const destino = event.target.closest('.foto-ordenable');
+        if (!fotoArrastrada || !destino || destino === fotoArrastrada) return;
+        const caja = destino.getBoundingClientRect();
+        const despues = (event.clientY - caja.top) / caja.height > 0.5;
+        contenedorFotos.insertBefore(fotoArrastrada, despues ? destino.nextSibling : destino);
+    });
+    contenedorFotos.addEventListener('dragend', async () => {
+        if (fotoArrastrada) fotoArrastrada.classList.remove('opacity-40');
+        fotoArrastrada = null;
+        actualizarPortada();
+        const fotoIds = Array.from(contenedorFotos.querySelectorAll('.foto-ordenable')).map(tarjeta => Number(tarjeta.dataset.fotoId));
+        estadoOrden.textContent = 'Guardando nuevo orden…';
+        try {
+            const respuesta = await fetch('{{ url_for("ordenar_fotos", coche_id=coche[0]) }}', {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({foto_ids: fotoIds})
+            });
+            const resultado = await respuesta.json();
+            if (!respuesta.ok || !resultado.success) throw new Error(resultado.error || 'Error al guardar');
+            estadoOrden.textContent = 'Orden guardado. La primera foto ya es la portada.';
+        } catch (error) {
+            estadoOrden.textContent = 'No se pudo guardar el orden. Recarga la página e inténtalo de nuevo.';
+            estadoOrden.classList.remove('text-green-700');
+            estadoOrden.classList.add('text-red-600');
+        }
+    });
+    actualizarPortada();
+}
 function eliminarFoto(fotoId) {
     if(confirm('¿Estás seguro de eliminar esta foto?')) {
         fetch(`/panel/eliminar-foto/${fotoId}`, {
             method: 'DELETE',
         })
         .then(response => {
-            if(response.ok) {
-                location.reload(); // Recargar para ver cambios
-            }
-        });
+            if (response.ok) location.reload();
+            else if (response.status === 401) window.location.href = '{{ url_for("login") }}';
+            else alert('No se pudo eliminar la foto.');
+        }).catch(() => alert('No se pudo conectar con el servidor.'));
     }
 }
 </script>
