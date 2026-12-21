@@ -212,6 +212,8 @@ def catalogo():
 
 @app.route('/panel/editar/<int:coche_id>', methods=['GET', 'POST'])
 def editar_coche(coche_id):
+    if not current_user.is_authenticated:
+        return redirect(url_for('login'))
     if request.method == 'POST':
         datos = request.form.to_dict()
         fotos = request.files.getlist('fotos[]')
@@ -233,9 +235,11 @@ def editar_coche(coche_id):
                 # Guardamos la ruta relativa desde el disco para url_for('static', ...)
                 ruta_relativa = os.path.join(str(coche_id), filename).replace('\\', '/')
 
+                cursor.execute("SELECT COALESCE(MAX(orden), -1) + 1 FROM fotos WHERE coche_id = %s", (coche_id,))
+                siguiente_orden = cursor.fetchone()[0]
                 cursor.execute(
-                    "INSERT INTO fotos (coche_id, ruta) VALUES (%s, %s)",
-                    (coche_id, ruta_relativa)
+                    "INSERT INTO fotos (coche_id, ruta, orden) VALUES (%s, %s, %s)",
+                    (coche_id, ruta_relativa, siguiente_orden)
                 )
 
         db.connection.commit()
@@ -254,8 +258,38 @@ def editar_coche(coche_id):
 
 @app.route('/panel/eliminar-foto/<int:foto_id>', methods=['DELETE'])
 def eliminar_foto(foto_id):
+    if not current_user.is_authenticated:
+        return jsonify({'success': False, 'error': 'No autorizado'}), 401
     ModelUser.eliminar_foto(db, foto_id)
     return jsonify({'success': True}), 200
+
+
+@app.route('/panel/ordenar-fotos/<int:coche_id>', methods=['POST'])
+def ordenar_fotos(coche_id):
+    if not current_user.is_authenticated:
+        return jsonify({'success': False, 'error': 'No autorizado'}), 401
+    payload = request.get_json(silent=True) or {}
+    foto_ids = payload.get('foto_ids')
+    if not isinstance(foto_ids, list) or not all(type(foto_id) is int for foto_id in foto_ids):
+        return jsonify({'success': False, 'error': 'Orden de fotos no válido'}), 400
+    if len(foto_ids) != len(set(foto_ids)):
+        return jsonify({'success': False, 'error': 'Hay fotos repetidas'}), 400
+    cursor = db.connection.cursor()
+    try:
+        cursor.execute("SELECT id FROM fotos WHERE coche_id = %s", (coche_id,))
+        ids_existentes = {row[0] for row in cursor.fetchall()}
+        if set(foto_ids) != ids_existentes:
+            return jsonify({'success': False, 'error': 'La lista de fotos no coincide con este vehículo'}), 400
+        for posicion, foto_id in enumerate(foto_ids):
+            cursor.execute("UPDATE fotos SET orden = %s WHERE id = %s AND coche_id = %s", (posicion, foto_id, coche_id))
+        db.connection.commit()
+        return jsonify({'success': True}), 200
+    except Exception:
+        db.connection.rollback()
+        app.logger.exception("No se pudo guardar el orden de las fotos")
+        return jsonify({'success': False, 'error': 'No se pudo guardar el orden'}), 500
+    finally:
+        cursor.close()
 
 
 @app.route("/login", methods=["GET", "POST"])
@@ -335,7 +369,9 @@ def panel():
                     print(f"Error guardando imagen: {e}")
 
                 ruta_relativa = os.path.join(str(coche_id), filename).replace('\\', '/')
-                cursor.execute("INSERT INTO fotos (coche_id, ruta) VALUES (%s, %s)", (coche_id, ruta_relativa))
+                cursor.execute("SELECT COALESCE(MAX(orden), -1) + 1 FROM fotos WHERE coche_id = %s", (coche_id,))
+                siguiente_orden = cursor.fetchone()[0]
+                cursor.execute("INSERT INTO fotos (coche_id, ruta, orden) VALUES (%s, %s, %s)", (coche_id, ruta_relativa, siguiente_orden))
 
 
         db.connection.commit()
@@ -356,7 +392,7 @@ def ver_vehiculos():
         coches = cur.fetchall()
 
         # Obtener todas las fotos
-        cur.execute("SELECT coche_id , ruta FROM fotos")
+        cur.execute("SELECT coche_id, ruta FROM fotos ORDER BY coche_id, orden, id")
         fotos = cur.fetchall()
         cur.close()
 

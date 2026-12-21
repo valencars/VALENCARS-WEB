@@ -176,16 +176,13 @@ class ModelUser:
         try:
             cursor = db.connection.cursor()
             cursor.execute("""
-                SELECT 
-                    c.*, f.ruta
+                SELECT c.*, f.ruta
                 FROM coches c
-                LEFT JOIN (
-                    SELECT coche_id, MIN(id) as min_foto_id
-                    FROM fotos
-                    GROUP BY coche_id
-                ) primera_foto
-                            ON c.id = primera_foto.coche_id
-                LEFT JOIN fotos f ON f.id = primera_foto.min_foto_id
+                LEFT JOIN fotos f ON f.id = (
+                    SELECT f2.id FROM fotos f2
+                    WHERE f2.coche_id = c.id
+                    ORDER BY f2.orden ASC, f2.id ASC LIMIT 1
+                )
             """)
             coches = cursor.fetchall()
             cursor.close()
@@ -210,7 +207,7 @@ class ModelUser:
     def obtener_fotos(cls,db,id):
         try:
             cursor = db.connection.cursor()
-            cursor.execute("SELECT ruta FROM fotos WHERE coche_id = %s", (id,))
+            cursor.execute("SELECT ruta FROM fotos WHERE coche_id = %s ORDER BY orden ASC, id ASC", (id,))
             fotos = cursor.fetchall()
             cursor.close()
             return fotos
@@ -221,7 +218,7 @@ class ModelUser:
     def todas_fotos(cls,db):
         try:
             cursor = db.connection.cursor()
-            cursor.execute("SELECT ruta FROM fotos")
+            cursor.execute("SELECT ruta FROM fotos ORDER BY coche_id, orden ASC, id ASC")
             fotos = cursor.fetchall()
             cursor.close()
             return fotos
@@ -237,7 +234,7 @@ class ModelUser:
         query = """
         SELECT SQL_CALC_FOUND_ROWS 
             c.id, c.marca, c.modelo, c.precio_contado, c.anio, c.combustible,
-            (SELECT f.ruta FROM fotos f WHERE f.coche_id = c.id LIMIT 1) as ruta 
+            (SELECT f.ruta FROM fotos f WHERE f.coche_id = c.id ORDER BY f.orden ASC, f.id ASC LIMIT 1) as ruta 
         FROM coches c
         WHERE 1=1
         """
@@ -324,7 +321,7 @@ class ModelUser:
     @classmethod
     def obtener_fotos_por_coche(cls, db, coche_id):
         cursor = db.connection.cursor()
-        cursor.execute("SELECT * FROM fotos WHERE coche_id = %s", (coche_id,))
+        cursor.execute("SELECT * FROM fotos WHERE coche_id = %s ORDER BY orden ASC, id ASC", (coche_id,))
         return cursor.fetchall()
 
     @classmethod
