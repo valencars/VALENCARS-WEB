@@ -1,0 +1,61 @@
+{% extends './plantillas/plantilla.html' %}
+{% block title %}VALENCARS | Nueva imagen{% endblock %}
+{% block main %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/redisenio.css') }}">
+<div class="vc-preview">
+  <section class="vc-hero">
+    <div class="vc-hero-shade"></div>
+    <div class="vc-hero-inner">
+      <p class="vc-eyebrow">VALENCARS · VALENCIA</p>
+      <h1>ENCUENTRA EL COCHE<br><span>QUE TE MUEVE.</span></h1>
+      <p class="vc-hero-copy">Vehículos seleccionados, atención cercana y una forma más sencilla de encontrar tu próximo coche.</p>
+      <a class="vc-button vc-button-light" href="{{ url_for('catalogo') }}">VER VEHÍCULOS <span>↗</span></a>
+      <div class="vc-photo-note">FOTOGRAFÍA PRINCIPAL · PENDIENTE DE LAS NUEVAS IMÁGENES</div>
+    </div>
+    <div class="vc-hero-index">01 / VALENCARS</div>
+  </section>
+
+  <section class="vc-search-wrap">
+    <form class="vc-search" action="{{ url_for('catalogo') }}" method="GET">
+      <label><span>¿QUÉ ESTÁS BUSCANDO?</span>
+        <select name="tipo"><option value="">Todos los vehículos</option><option value="coche">Coches</option><option value="furgoneta">Furgonetas</option></select>
+      </label>
+      <label><span>MARCA</span><input name="marca" placeholder="Todas las marcas"></label>
+      <label><span>PRECIO MÁXIMO</span><input name="precio_contado_max" type="number" placeholder="Sin límite"></label>
+      <button type="submit">BUSCAR VEHÍCULO ↗</button>
+    </form>
+  </section>
+
+  <section class="vc-section vc-stock">
+    <div class="vc-section-head">
+      <div><p class="vc-eyebrow vc-dark-eyebrow">SELECCIÓN VALENCARS</p><h2>Oportunidades sobre ruedas.</h2></div>
+      <a class="vc-text-link" href="{{ url_for('catalogo') }}">VER TODO EL STOCK ↗</a>
+    </div>
+    <div class="vc-car-grid">
+      {% for coche in coches %}
+      <a class="vc-car-card" href="{{ url_for('coche', id=coche[0]) }}">
+        <div class="vc-car-image">
+          {% if coche[6] %}<img src="{{ url_for('uploaded_file', filename=coche[6]) }}" alt="{{ coche[1] }} {{ coche[2] }}">
+          {% else %}<div class="vc-image-placeholder">FOTOGRAFÍA DEL VEHÍCULO</div>{% endif %}
+          <span>VALENCARS</span>
+        </div>
+        <div class="vc-car-info"><p>{{ coche[1] }} · {{ coche[4] }}</p><h3>{{ coche[2] }}</h3><strong>{{ "{:,.0f}".format(coche[3]).replace(",", ".") }} €</strong></div>
+      </a>
+      {% else %}
+      <div class="vc-empty-stock">Aquí aparecerán los vehículos disponibles.</div>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="vc-about">
+    <div class="vc-about-copy"><p class="vc-eyebrow">MÁS QUE COMPRAR UN COCHE</p><h2>Trato cercano.<br><span>Decisiones claras.</span></h2><p>En VALENCARS queremos que encontrar tu próximo vehículo sea fácil. Te acompañamos para resolver tus dudas y ayudarte a elegir con confianza.</p><a class="vc-button vc-button-dark" href="{{ url_for('somos') }}">CONÓCENOS ↗</a></div>
+    <div class="vc-about-photo"><div><b>FOTO REAL DE LAS INSTALACIONES</b><small>ESPACIO RESERVADO PARA LAS NUEVAS FOTOGRAFÍAS</small></div></div>
+  </section>
+
+  <section class="vc-sell">
+    <p class="vc-eyebrow">¿QUIERES VENDER TU COCHE?</p><h2>Tu coche también<br>puede tener nuevo destino.</h2><a class="vc-button vc-button-light" href="{{ url_for('vender') }}">QUIERO VENDER MI COCHE ↗</a>
+  </section>
+  <section class="vc-contact"><div><p class="vc-eyebrow vc-dark-eyebrow">ESTAMOS AQUÍ PARA AYUDARTE</p><h2>¿Hablamos?</h2></div><a class="vc-button vc-button-dark" href="{{ url_for('contacto') }}">CONTACTAR CON VALENCARS ↗</a></section>
+  <div class="vc-preview-tag">MAQUETA EN PREPARACIÓN · NO ES LA WEB PÚBLICA</div>
+</div>
+{% endblock %}
