@@ -28,3 +28,11 @@
   .quick-search form{padding:18px;gap:14px}
   .quick-search label{font-size:11px}
 }
+
+
+/* Mejorar legibilidad de la información del pie de página */
+.footer-bottom{font-size:13px;line-height:1.7;gap:14px 28px;color:#c4c4c4}
+.footer-bottom span{letter-spacing:.1px}
+@media(max-width:680px){
+  .footer-bottom{font-size:12px;gap:12px}
+}
