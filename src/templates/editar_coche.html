@@ -96,14 +96,6 @@ function actualizarPortada() {
     });
 }
 if (contenedorFotos) {
-    contenedorFotos.addEventListener('dragstart', (event) => {
-        const tarjeta = event.target.closest('.foto-ordenable');
-        if (!tarjeta) return;
-        fotoArrastrada = tarjeta;
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData('text/plain', tarjeta.dataset.fotoId);
-        tarjeta.classList.add('opacity-40');
-    });
     let ordenOriginal = [];
     contenedorFotos.addEventListener('dragstart', (event) => {
         const tarjeta = event.target.closest('.foto-ordenable');
