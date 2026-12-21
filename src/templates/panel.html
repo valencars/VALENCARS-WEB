@@ -47,6 +47,7 @@
             <!-- Input para imágenes con vista previa -->
             <div class="col-span-full">
                 <label for="imagen-input" class="block mb-2">Subir imágenes:</label>
+                <p class="text-sm text-gray-600 mb-2">Después de seleccionarlas, arrástralas para cambiar el orden. También puedes usar las flechas. La primera imagen será la portada del vehículo.</p>
                 <input type="file" multiple name="fotos[]" id="imagen-input" class="block w-full text-sm text-gray-500
                 file:mr-4 file:py-2 file:px-4
                 file:rounded-full file:border-0
@@ -70,65 +71,116 @@ document.addEventListener('DOMContentLoaded', function() {
     const previewContainer = document.getElementById('preview-container');
     const formCoche = document.getElementById('form-coche');
     let filesArray = [];
-    
+    let draggedId = null;
+    let nextId = 0;
+
     imagenInput.addEventListener('change', function(e) {
-        previewContainer.innerHTML = '';
-        filesArray = [];
-        
-        const files = e.target.files;
-        if (files.length === 0) return;
-        
-        for (let i = 0; i < files.length; i++) {
-            filesArray.push(files[i]);
-            createPreview(files[i], i);
-        }
+        filesArray = Array.from(e.target.files).map(file => ({ id: nextId++, file }));
+        renderPreviews();
     });
-    
-    function createPreview(file, index) {
-        const reader = new FileReader();
-        
-        reader.onload = function(e) {
-            const previewDiv = document.createElement('div');
-            previewDiv.className = 'relative group overflow-hidden rounded-lg shadow-md';
-            previewDiv.innerHTML = `
-                <img src="${e.target.result}" class="w-full h-40 object-cover transition-transform duration-200 hover:scale-105">
-                <button type="button" data-index="${index}" class="absolute top-2 right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity focus:opacity-100">
-                    ×
-                </button>
-                <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-2">
-                    <p class="text-white text-xs truncate">${file.name}</p>
-                    <p class="text-white text-xs">${(file.size / 1024).toFixed(2)} KB</p>
-                </div>
-            `;
-            
-            previewContainer.appendChild(previewDiv);
-            
-            // Eliminar imagen
-            const deleteBtn = previewDiv.querySelector('button');
-            deleteBtn.addEventListener('click', function() {
-                filesArray.splice(index, 1);
+
+    function updateFileInput() {
+        const dataTransfer = new DataTransfer();
+        filesArray.forEach(item => dataTransfer.items.add(item.file));
+        imagenInput.files = dataTransfer.files;
+    }
+
+    function moveFile(id, direction) {
+        const index = filesArray.findIndex(item => item.id === id);
+        const newIndex = index + direction;
+        if (index < 0 || newIndex < 0 || newIndex >= filesArray.length) return;
+        const [item] = filesArray.splice(index, 1);
+        filesArray.splice(newIndex, 0, item);
+        updateFileInput();
+        renderPreviews();
+    }
+
+    function renderPreviews() {
+        previewContainer.innerHTML = '';
+        filesArray.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'relative group overflow-hidden rounded-lg shadow-md bg-white border border-gray-200 cursor-grab';
+            card.draggable = true;
+            card.dataset.fileId = item.id;
+
+            const image = document.createElement('img');
+            image.src = URL.createObjectURL(item.file);
+            image.alt = item.file.name;
+            image.className = 'w-full h-40 object-cover';
+            card.appendChild(image);
+
+            const controls = document.createElement('div');
+            controls.className = 'absolute top-2 right-2 flex gap-1';
+
+            const up = document.createElement('button');
+            up.type = 'button';
+            up.textContent = '←';
+            up.title = 'Mover a la izquierda';
+            up.className = 'bg-black/80 text-white rounded w-7 h-7';
+            up.disabled = index === 0;
+            up.addEventListener('click', () => moveFile(item.id, -1));
+
+            const down = document.createElement('button');
+            down.type = 'button';
+            down.textContent = '→';
+            down.title = 'Mover a la derecha';
+            down.className = 'bg-black/80 text-white rounded w-7 h-7';
+            down.disabled = index === filesArray.length - 1;
+            down.addEventListener('click', () => moveFile(item.id, 1));
+
+            const remove = document.createElement('button');
+            remove.type = 'button';
+            remove.textContent = '×';
+            remove.title = 'Quitar imagen';
+            remove.className = 'bg-red-600 text-white rounded-full w-7 h-7';
+            remove.addEventListener('click', () => {
+                filesArray = filesArray.filter(file => file.id !== item.id);
                 updateFileInput();
                 renderPreviews();
             });
-        };
-        
-        reader.readAsDataURL(file);
-    }
-    
-    function renderPreviews() {
-        previewContainer.innerHTML = '';
-        filesArray.forEach((file, index) => {
-            createPreview(file, index);
+
+            controls.append(up, down, remove);
+            card.appendChild(controls);
+
+            const footer = document.createElement('div');
+            footer.className = 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2';
+            const name = document.createElement('p');
+            name.className = 'text-white text-xs truncate';
+            name.textContent = item.file.name;
+            const label = document.createElement('p');
+            label.className = 'text-white text-xs font-semibold';
+            label.textContent = index === 0 ? 'PORTADA' : 'Foto ' + (index + 1);
+            footer.append(name, label);
+            card.appendChild(footer);
+
+            card.addEventListener('dragstart', () => {
+                draggedId = item.id;
+                card.classList.add('opacity-40');
+            });
+            card.addEventListener('dragend', () => {
+                draggedId = null;
+                card.classList.remove('opacity-40');
+                filesArray = Array.from(previewContainer.children).map(el =>
+                    filesArray.find(file => file.id === Number(el.dataset.fileId))
+                ).filter(Boolean);
+                updateFileInput();
+                renderPreviews();
+            });
+            card.addEventListener('dragover', event => {
+                event.preventDefault();
+                if (draggedId === null || draggedId === item.id) return;
+                const draggedCard = previewContainer.querySelector('[data-file-id="' + draggedId + '"]');
+                if (!draggedCard) return;
+                const rect = card.getBoundingClientRect();
+                const after = event.clientY > rect.top + rect.height / 2;
+                previewContainer.insertBefore(draggedCard, after ? card.nextSibling : card);
+            });
+
+            previewContainer.appendChild(card);
         });
+        updateFileInput();
     }
-    
-    function updateFileInput() {
-        const dataTransfer = new DataTransfer();
-        filesArray.forEach(file => dataTransfer.items.add(file));
-        imagenInput.files = dataTransfer.files;
-    }
-    
-    // Validación antes de enviar
+
     formCoche.addEventListener('submit', function(e) {
         if (filesArray.length === 0) {
             e.preventDefault();
@@ -136,7 +188,7 @@ document.addEventListener('DOMContentLoaded', function() {
             imagenInput.focus();
         }
     });
-    
+
     const select = document.getElementById("yearSelect");
     for (let year = 2025; year >= 2000; year--) {
         const option = document.createElement("option");
