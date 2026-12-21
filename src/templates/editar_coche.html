@@ -104,19 +104,34 @@ if (contenedorFotos) {
         event.dataTransfer.setData('text/plain', tarjeta.dataset.fotoId);
         tarjeta.classList.add('opacity-40');
     });
+    let ordenOriginal = [];
+    contenedorFotos.addEventListener('dragstart', (event) => {
+        const tarjeta = event.target.closest('.foto-ordenable');
+        if (!tarjeta) return;
+        ordenOriginal = Array.from(contenedorFotos.querySelectorAll('.foto-ordenable'));
+        fotoArrastrada = tarjeta;
+        event.dataTransfer.effectAllowed = 'move';
+        event.dataTransfer.setData('text/plain', tarjeta.dataset.fotoId);
+        tarjeta.classList.add('opacity-40');
+    });
     contenedorFotos.addEventListener('dragover', (event) => {
         event.preventDefault();
         const destino = event.target.closest('.foto-ordenable');
         if (!fotoArrastrada || !destino || destino === fotoArrastrada) return;
         const caja = destino.getBoundingClientRect();
-        const despues = (event.clientY - caja.top) / caja.height > 0.5;
+        const mismoRenglon = event.clientY >= caja.top && event.clientY <= caja.bottom;
+        const despues = mismoRenglon
+            ? event.clientX > caja.left + caja.width / 2
+            : event.clientY > caja.top + caja.height / 2;
         contenedorFotos.insertBefore(fotoArrastrada, despues ? destino.nextSibling : destino);
     });
     contenedorFotos.addEventListener('dragend', async () => {
-        if (fotoArrastrada) fotoArrastrada.classList.remove('opacity-40');
+        if (!fotoArrastrada) return;
+        fotoArrastrada.classList.remove('opacity-40');
         fotoArrastrada = null;
         actualizarPortada();
         const fotoIds = Array.from(contenedorFotos.querySelectorAll('.foto-ordenable')).map(tarjeta => Number(tarjeta.dataset.fotoId));
+        if (fotoIds.every((id, indice) => ordenOriginal[indice]?.dataset.fotoId === String(id))) return;
         estadoOrden.textContent = 'Guardando nuevo orden…';
         try {
             const respuesta = await fetch('{{ url_for("ordenar_fotos", coche_id=coche[0]) }}', {
@@ -127,7 +142,9 @@ if (contenedorFotos) {
             if (!respuesta.ok || !resultado.success) throw new Error(resultado.error || 'Error al guardar');
             estadoOrden.textContent = 'Orden guardado. La primera foto ya es la portada.';
         } catch (error) {
-            estadoOrden.textContent = 'No se pudo guardar el orden. Recarga la página e inténtalo de nuevo.';
+            ordenOriginal.forEach(tarjeta => contenedorFotos.appendChild(tarjeta));
+            actualizarPortada();
+            estadoOrden.textContent = 'No se pudo guardar el orden. Se ha restaurado el orden anterior.';
             estadoOrden.classList.remove('text-green-700');
             estadoOrden.classList.add('text-red-600');
         }
