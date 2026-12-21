@@ -36,3 +36,10 @@
 @media(max-width:680px){
   .footer-bottom{font-size:12px;gap:12px}
 }
+
+
+/* Dar más presencia al enlace de todo el stock */
+.section-heading .text-link{font-size:14px;padding:10px 0;letter-spacing:.35px}
+@media(max-width:680px){
+  .section-heading .text-link{font-size:13px;padding:8px 0}
+}
