@@ -432,6 +432,20 @@ def eliminar_vehiculo(id):
         flash("Vehículo eliminado con éxito", "success")
         return redirect(url_for("ver_vehiculos"))
 
+
+@app.route("/preview-nueva-web", methods=["GET"])
+def preview_nueva_web():
+    # Vista de trabajo independiente: no modifica la portada pública.
+    resultado = ModelUser.obtener_coches_con_foto_principal_paginados(
+        db, page=1, per_page=6
+    )
+    coches_preview = []
+    for coche in resultado["coches"]:
+        coche = list(coche)
+        coche[6] = coche[6].replace("\\\\", "/") if coche[6] else None
+        coches_preview.append(coche)
+    return render_template("redisenio_preview.html", coches=coches_preview)
+
 @app.errorhandler(404)
 def pagina_no_encontrada(e):
     return render_template("404.html"), 404
