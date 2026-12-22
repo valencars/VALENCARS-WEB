@@ -118,6 +118,10 @@ def somos():
 def vender():
     return render_template("vender.html")
 
+@app.route("/financiacion", methods=["GET"])
+def financiacion():
+    return render_template("financiacion.html")
+
 @app.route("/coche/<id>", methods=["GET"])
 def coche(id):
     obtener_coche = ModelUser.obtener_coche(db, id)
