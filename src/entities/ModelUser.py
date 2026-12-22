@@ -234,7 +234,7 @@ class ModelUser:
         query = """
         SELECT SQL_CALC_FOUND_ROWS 
             c.id, c.marca, c.modelo, c.precio_contado, c.anio, c.combustible,
-            (SELECT f.ruta FROM fotos f WHERE f.coche_id = c.id ORDER BY f.orden ASC, f.id ASC LIMIT 1) as ruta 
+            (SELECT f.ruta FROM fotos f WHERE f.coche_id = c.id ORDER BY f.orden ASC, f.id ASC LIMIT 1) as ruta, c.kilometros 
         FROM coches c
         WHERE 1=1
         """
