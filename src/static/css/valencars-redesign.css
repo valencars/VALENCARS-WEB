@@ -389,3 +389,11 @@
 }
 .contact-info-item small{color:#806225}
 .contact-info-item a,.contact-info-item strong{color:#222}
+
+
+/* Igualar el gris de la tarjeta de contacto al de los campos del formulario */
+.contact-info-card{
+  background:#fafafa;
+  border-color:#dedede;
+}
+.contact-info-icon{border-color:#dedede}
