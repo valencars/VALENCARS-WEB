@@ -292,3 +292,16 @@
   .quick-search{margin-top:12px}
   .quick-search + .section{padding-top:42px}
 }
+
+
+/* Refinar bloque de financiación y hacer interactiva la tarjeta */
+.home-finance-cta{padding-top:54px;padding-bottom:54px;gap:clamp(28px,4vw,58px);background:#f5f5f5}
+.home-finance-copy h2{max-width:660px}
+.home-finance-copy>p:not(.eyebrow){font-size:15px;max-width:520px}
+.home-finance-visual{min-height:210px;padding:34px;text-decoration:none;border:1px solid #292929;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.home-finance-visual:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000020;border-color:#c5a45d}
+.home-finance-visual:focus-visible{outline:3px solid #c5a45d;outline-offset:4px}
+.home-finance-visual-copy{display:flex;flex-direction:column;gap:9px;position:relative;z-index:1}
+.home-finance-visual-copy b{display:inline-flex;align-items:center;gap:9px;color:#d2b36b;font-size:10px;letter-spacing:1px;margin-top:8px}
+.home-finance-arrow{font-size:15px}
+@media(max-width:760px){.home-finance-cta{padding-top:42px;padding-bottom:42px}.home-finance-visual{min-height:175px;padding:23px}}
