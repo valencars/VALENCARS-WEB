@@ -71,3 +71,32 @@
   .trust-points div strong{font-size:12px}
   .trust-points span{font-size:11px}
 }
+
+
+/* Catálogo: aprovechar mejor el ancho y mostrar tres vehículos por fila */
+.catalog-layout{
+  width:100%;
+  max-width:none;
+  margin:0;
+  padding:45px clamp(24px,3.2vw,58px) 80px;
+  grid-template-columns:250px minmax(0,1fr);
+  gap:28px;
+}
+.catalog-results{min-width:0}
+.catalog-results .vehicle-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
+}
+.filter-panel{padding:20px}
+@media(max-width:900px){
+  .catalog-layout{padding:32px 22px 60px;grid-template-columns:220px minmax(0,1fr);gap:22px}
+  .catalog-results .vehicle-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .vehicle-photo{height:170px}
+  .vehicle-info{padding:14px}
+  .vehicle-info h3{font-size:17px}
+}
+@media(max-width:680px){
+  .catalog-layout{grid-template-columns:1fr;padding:25px 16px 55px;gap:24px}
+  .catalog-results .vehicle-grid{grid-template-columns:1fr;gap:16px}
+  .vehicle-photo{height:235px}
+}
