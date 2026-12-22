@@ -352,3 +352,13 @@
  .site-header.is-scrolled .brand{font-size:19px}
  .site-header.is-scrolled .brand img{width:38px;height:38px}
 }
+
+
+/* Mejorar el contraste de las tres tarjetas de confianza */
+.trust-points div{
+  background:#292929;
+  border-color:#4a4a4a;
+  box-shadow:0 5px 16px rgba(0,0,0,.16);
+}
+.trust-points div strong{color:#fff}
+.trust-points span{color:#d0d0d0}
