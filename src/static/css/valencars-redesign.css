@@ -305,3 +305,24 @@
 .home-finance-visual-copy b{display:inline-flex;align-items:center;gap:9px;color:#d2b36b;font-size:10px;letter-spacing:1px;margin-top:8px}
 .home-finance-arrow{font-size:15px}
 @media(max-width:760px){.home-finance-cta{padding-top:42px;padding-bottom:42px}.home-finance-visual{min-height:175px;padding:23px}}
+
+
+/* Equilibrar los bloques finales de portada y simplificar el pie */
+.contact-panel{background:#e8e5df;color:#171717}
+.contact-panel h2{color:#171717}
+.contact-panel>p:not(.eyebrow){color:#5f5b54}
+.contact-panel .eyebrow{color:#777168}
+.site-footer{padding:22px max(5vw,25px)}
+.site-footer .footer-top{display:none}
+.site-footer .footer-bottom{display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:14px 28px;padding-top:0;font-size:11px;color:#c4c4c4}
+.site-footer .footer-brand{font-size:20px;gap:10px;white-space:nowrap}
+.site-footer .footer-brand img{width:34px;height:34px}
+@media(max-width:900px){
+ .site-footer .footer-bottom{grid-template-columns:1fr 1fr}
+ .site-footer .footer-brand{grid-column:1/-1}
+}
+@media(max-width:680px){
+ .site-footer{padding:22px}
+ .site-footer .footer-bottom{grid-template-columns:1fr;gap:12px;font-size:12px}
+ .site-footer .footer-brand{grid-column:auto}
+}
