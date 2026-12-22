@@ -267,3 +267,19 @@
 
 .car-finance-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:15px 18px;border:1px solid #b99545;color:#8e6d2d;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.25px;transition:background .2s,color .2s}
 .car-finance-link:hover{background:#171717;color:#d2b36b}
+
+
+/* Acceso al simulador desde la portada */
+.home-finance-cta{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:66px max(6vw,25px);background:#f1f1f1}
+.home-finance-copy h2{font-size:clamp(30px,4vw,46px);line-height:1.08;letter-spacing:-1px;margin:0 0 16px}
+.home-finance-copy h2 span{color:#98752f}
+.home-finance-copy>p:not(.eyebrow){max-width:560px;color:#666;line-height:1.7;margin:0 0 24px}
+.home-finance-visual{min-height:190px;background:#171717;color:#fff;padding:30px;display:flex;align-items:center;gap:22px;position:relative;overflow:hidden}
+.home-finance-visual:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #c5a45d33;border-radius:50%;right:-75px;top:-95px;box-shadow:0 0 0 35px #c5a45d0d,0 0 0 70px #c5a45d08}
+.home-finance-icon{width:62px;height:62px;flex:0 0 62px;display:grid;place-items:center;background:#c5a45d;color:#171717;font-size:25px}
+.home-finance-visual>div:nth-child(2){display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.home-finance-visual span{font-size:10px;font-weight:800;letter-spacing:1.5px;color:#d2b36b}
+.home-finance-visual strong{font-size:25px}
+.home-finance-visual small{font-size:13px;color:#bbb}
+.home-finance-arrow{margin-left:auto;color:#d2b36b;position:relative;z-index:1}
+@media(max-width:760px){.home-finance-cta{grid-template-columns:1fr;gap:28px;padding:48px 22px}.home-finance-visual{min-height:150px;padding:23px;gap:16px}.home-finance-icon{width:52px;height:52px;flex-basis:52px}.home-finance-visual strong{font-size:21px}}
