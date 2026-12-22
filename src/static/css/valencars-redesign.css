@@ -283,3 +283,12 @@
 .home-finance-visual small{font-size:13px;color:#bbb}
 .home-finance-arrow{margin-left:auto;color:#d2b36b;position:relative;z-index:1}
 @media(max-width:760px){.home-finance-cta{grid-template-columns:1fr;gap:28px;padding:48px 22px}.home-finance-visual{min-height:150px;padding:23px;gap:16px}.home-finance-icon{width:52px;height:52px;flex-basis:52px}.home-finance-visual strong{font-size:21px}}
+
+
+/* Reubicar el buscador de portada para separarlo del hero */
+.quick-search{margin-top:18px}
+.quick-search + .section{padding-top:55px}
+@media(max-width:680px){
+  .quick-search{margin-top:12px}
+  .quick-search + .section{padding-top:42px}
+}
