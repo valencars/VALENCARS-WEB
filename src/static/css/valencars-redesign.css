@@ -43,3 +43,31 @@
 @media(max-width:680px){
   .section-heading .text-link{font-size:13px;padding:8px 0}
 }
+
+
+/* Dar más presencia al bloque de confianza sin recargarlo */
+.trust-band{gap:38px;padding-top:64px;padding-bottom:64px}
+.trust-points{gap:16px}
+.trust-points div{
+  min-height:142px;
+  padding:22px 18px;
+  background:#1d1d1d;
+  border:1px solid #303030;
+  border-radius:3px;
+  gap:9px;
+}
+.trust-points i{font-size:36px;margin-bottom:5px}
+.trust-points div strong{font-size:14px;line-height:1.35;color:#fff}
+.trust-points span{font-size:13px;line-height:1.45;color:#c0c0c0}
+@media(max-width:900px){
+  .trust-band{gap:28px}
+  .trust-points div{min-height:132px;padding:19px 14px}
+}
+@media(max-width:680px){
+  .trust-band{padding:48px 20px;gap:26px}
+  .trust-points{gap:9px}
+  .trust-points div{min-height:124px;padding:15px 10px}
+  .trust-points i{font-size:30px}
+  .trust-points div strong{font-size:12px}
+  .trust-points span{font-size:11px}
+}
