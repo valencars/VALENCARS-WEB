@@ -389,7 +389,7 @@ def panel():
         estado = request.form.get('estado')
         descripcion = request.form.get('comentario')
         motor = request.form.get('motor')
-        consumo = request.form.get('consumo')
+        consumo = None
         cambio = request.form.get('cambio')
         combustible = request.form.get('combustible')
         kilometros = request.form.get('kilometros')
