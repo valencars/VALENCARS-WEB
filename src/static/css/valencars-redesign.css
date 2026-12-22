@@ -714,3 +714,14 @@
 .admin-requests-empty h2{margin:18px 0 7px;color:#222;font-size:21px}
 .admin-requests-empty p{margin:0;color:#888;font-size:13px;line-height:1.6}
 @media(max-width:700px){.admin-requests-page{padding:34px 15px 50px}.admin-requests-heading{align-items:flex-start;flex-direction:column}.admin-requests-table{min-width:900px}.admin-requests-count{order:-1}}
+
+
+/* Portada: selección compacta de cuatro vehículos destacados */
+.featured-vehicle-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.featured-vehicle-grid .vehicle-photo{height:185px}
+.featured-vehicle-grid .vehicle-info{padding:15px}
+.featured-vehicle-grid .vehicle-title h3{font-size:17px}
+.featured-vehicle-grid .vehicle-specs{flex-wrap:wrap;gap:9px 12px;line-height:1.4}
+.featured-vehicle-grid .vehicle-card-footer{gap:8px;align-items:center}
+@media(max-width:1050px){.featured-vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.featured-vehicle-grid{grid-template-columns:1fr}.featured-vehicle-grid .vehicle-photo{height:230px}}
