@@ -455,3 +455,36 @@
   object-position:center;
 }
 .vehicle-info{padding:20px}
+
+/* Precio y acceso a la ficha en una misma línea */
+.vehicle-card-footer{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-top:4px;
+  padding-top:2px;
+}
+.vehicle-card-footer .vehicle-price{margin:0}
+.vehicle-card-footer .card-more{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #222;
+  border-radius:3px;
+  margin:0;
+  padding:11px 14px;
+  background:#fff;
+  color:#171717;
+  font-size:11px;
+  font-weight:800;
+  white-space:nowrap;
+  transition:background .2s,color .2s;
+}
+.vehicle-card:hover .vehicle-card-footer .card-more{
+  background:#171717;
+  color:#fff;
+}
+@media(max-width:480px){
+  .vehicle-card-footer .card-more{padding:10px 12px}
+}
