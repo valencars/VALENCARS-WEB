@@ -175,3 +175,58 @@
   .contact-side{display:flex}
   .contact-map{height:220px}
 }
+
+
+/* Página vende tu coche: experiencia visual nueva */
+.sell-hero{
+  background:#141414;color:#fff;padding:82px clamp(24px,5vw,76px) 88px;
+  position:relative;overflow:hidden;
+}
+.sell-hero:after{
+  content:"";position:absolute;width:420px;height:420px;border:1px solid #b9954540;
+  border-radius:50%;right:7%;top:-190px;box-shadow:0 0 0 45px #b9954510,0 0 0 90px #b9954508;
+}
+.sell-hero-inner{max-width:1320px;margin:0 auto;position:relative;z-index:1}
+.sell-hero h1{font-size:clamp(42px,5.6vw,72px);line-height:1.02;letter-spacing:-2px;max-width:800px;margin:0 0 20px}
+.sell-hero h1 span{color:#d2b36b}
+.sell-hero-inner>p:not(.eyebrow){font-size:17px;line-height:1.7;color:#c5c5c5;max-width:610px;margin:0 0 28px}
+.btn-gold{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#c5a45d;color:#111;border:1px solid #c5a45d;padding:16px 24px;font-size:12px;font-weight:800;letter-spacing:.5px;text-decoration:none}
+.btn-gold:hover{background:#d7b96f;color:#111}
+.sell-page{max-width:1440px;margin:0 auto;padding:66px clamp(24px,4vw,64px) 82px}
+.sell-intro{display:flex;align-items:end;justify-content:space-between;gap:32px;margin-bottom:30px}
+.sell-intro h2,.sell-location h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.8px;margin:0}
+.sell-intro>p{max-width:430px;color:#777;line-height:1.7;margin:0}
+.sell-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.sell-step{position:relative;border:1px solid #e6e6e6;padding:28px 25px 30px;background:#fff;min-height:235px}
+.sell-step-number{position:absolute;right:22px;top:20px;font-size:12px;font-weight:800;letter-spacing:1px;color:#b99545}
+.sell-step-icon{width:48px;height:48px;display:grid;place-items:center;background:#171717;color:#d2b36b;font-size:19px;margin-bottom:22px}
+.sell-step h3{font-size:18px;margin:0 0 10px}
+.sell-step p{font-size:14px;line-height:1.65;color:#777;margin:0;max-width:340px}
+.sell-contact-banner{margin-top:34px;background:#171717;color:#fff;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.sell-contact-banner .eyebrow{color:#d2b36b}
+.sell-contact-banner h2{font-size:27px;margin:0 0 8px}
+.sell-contact-banner p:last-child{font-size:14px;color:#c3c3c3;margin:0}
+.sell-location{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center;margin-top:64px}
+.sell-location-copy>p:not(.eyebrow){color:#777;line-height:1.7;margin:14px 0}
+.sell-map-link{display:inline-flex;gap:9px;align-items:center;color:#8e6d2d;font-size:13px;font-weight:800;text-decoration:none;margin-top:8px}
+.sell-map{height:310px;overflow:hidden;background:#eee}
+.sell-map iframe{width:100%;height:100%;border:0;display:block}
+@media(max-width:900px){
+  .sell-steps{gap:12px}
+  .sell-step{padding:24px 18px;min-height:250px}
+  .sell-location{gap:24px}
+}
+@media(max-width:680px){
+  .sell-hero{padding:58px 22px 62px}
+  .sell-hero h1{letter-spacing:-1.2px}
+  .sell-hero-inner>p:not(.eyebrow){font-size:15px}
+  .sell-page{padding:44px 18px 58px}
+  .sell-intro{display:block;margin-bottom:22px}
+  .sell-intro>p{margin-top:12px}
+  .sell-steps{grid-template-columns:1fr;gap:12px}
+  .sell-step{min-height:0;padding:23px}
+  .sell-contact-banner{align-items:flex-start;flex-direction:column;padding:26px 22px}
+  .sell-contact-banner h2{font-size:24px}
+  .sell-location{grid-template-columns:1fr;gap:20px;margin-top:44px}
+  .sell-map{height:240px}
+}
