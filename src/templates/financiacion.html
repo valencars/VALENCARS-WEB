@@ -18,17 +18,12 @@
       <div class="finance-field">
         <label for="finance-amount">Cantidad a financiar</label>
         <div class="finance-input-wrap"><input id="finance-amount" type="number" min="1000" max="100000" step="500" value="12000"><span>€</span></div>
-        <input id="finance-amount-range" class="finance-range" type="range" min="1000" max="100000" step="500" value="12000">
-        <div class="finance-range-labels"><span>1.000 €</span><span>100.000 €</span></div>
       </div>
       <div class="finance-field">
         <label for="finance-term">Plazo de financiación</label>
-        <div class="finance-input-wrap"><select id="finance-term"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48">48 meses</option><option value="60" selected>60 meses</option><option value="72">72 meses</option><option value="84">84 meses</option><option value="96">96 meses</option></select></div>
-      </div>
-      <div class="finance-field">
-        <label for="finance-rate">Interés anual (TIN) <span class="finance-provisional">provisional</span></label>
-        <div class="finance-input-wrap"><input id="finance-rate" type="number" min="0" max="25" step="0.1" value="8.9"><span>%</span></div>
-        <p class="finance-hint">Interés de ejemplo editable; lo ajustaremos cuando definamos las condiciones reales.</p>
+        <div class="finance-input-wrap"><select id="finance-term"><option value="36">36 meses</option><option value="48">48 meses</option><option value="60" selected>60 meses</option><option value="72">72 meses</option><option value="84">84 meses</option><option value="96">96 meses</option><option value="108">108 meses</option><option value="120">120 meses</option></select></div>
+        <input id="finance-term-range" class="finance-range" type="range" min="36" max="120" step="12" value="60">
+        <div class="finance-range-labels"><span>36 meses (3 años)</span><span>120 meses (10 años)</span></div>
       </div>
     </div>
     <aside class="finance-result">
@@ -36,7 +31,6 @@
       <div class="finance-monthly"><strong id="finance-monthly">248 €</strong><span>/ mes</span></div>
       <div class="finance-result-line"><span>Importe solicitado</span><strong id="finance-summary-amount">12.000 €</strong></div>
       <div class="finance-result-line"><span>Plazo</span><strong id="finance-summary-term">60 meses</strong></div>
-      <div class="finance-result-line"><span>Total estimado</span><strong id="finance-total">14.880 €</strong></div>
       <a class="btn btn-gold finance-contact" href="{{ url_for('contacto') }}">Consultar financiación <i class="fa-solid fa-arrow-right"></i></a>
     </aside>
   </div>
@@ -47,11 +41,9 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const amount = document.getElementById('finance-amount');
-  const range = document.getElementById('finance-amount-range');
   const term = document.getElementById('finance-term');
-  const rate = document.getElementById('finance-rate');
+  const termRange = document.getElementById('finance-term-range');
   const monthly = document.getElementById('finance-monthly');
-  const total = document.getElementById('finance-total');
   const summaryAmount = document.getElementById('finance-summary-amount');
   const summaryTerm = document.getElementById('finance-summary-term');
   const params = new URLSearchParams(window.location.search);
@@ -61,17 +53,19 @@ document.addEventListener('DOMContentLoaded', () => {
   function calculate(){
     const principal = Math.min(100000, Math.max(1000, Number(amount.value) || 1000));
     const months = Number(term.value);
-    const annualRate = Math.min(25, Math.max(0, Number(rate.value) || 0));
+    const annualRate = 8.9; // Tipo de ejemplo provisional, no mostrado en el simulador.
     const r = annualRate / 100 / 12;
     const payment = r === 0 ? principal / months : principal * r / (1 - Math.pow(1 + r, -months));
     amount.value = principal;
-    range.value = principal;
     monthly.textContent = euro(payment);
-    total.textContent = euro(payment * months);
     summaryAmount.textContent = euro(principal);
     summaryTerm.textContent = months + ' meses';
+    termRange.value = months;
   }
-  [amount,range,term,rate].forEach(el => {el.addEventListener('input',calculate);el.addEventListener('change',calculate);});
+    [amount,term,termRange].forEach(el => {el.addEventListener('input', () => {
+    if (el === termRange) term.value = termRange.value;
+    calculate();
+  });el.addEventListener('change',calculate);});
   calculate();
 });
 </script>
