@@ -10,6 +10,7 @@ from werkzeug.utils import secure_filename
 from flask_toastr import Toastr
 import os
 import shutil
+from datetime import date
 
 
 
@@ -145,7 +146,7 @@ def coche(id):
 @app.route("/", methods=["GET"])
 def inicio():
     resultado = ModelUser.obtener_coches_con_foto_principal_paginados(
-        db, page=1, per_page=6
+        db, page=1, per_page=4, random_seed=int(date.today().strftime("%Y%m%d"))
     )
     coches_inicio = []
     for coche in resultado["coches"]:

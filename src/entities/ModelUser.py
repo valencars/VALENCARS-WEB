@@ -229,7 +229,7 @@ class ModelUser:
     @classmethod
     def obtener_coches_con_foto_principal_paginados(cls, db, marca='', precio_min='', precio_max='', 
                                                 anio_min='', anio_max='', combustible='', tipo='',cambio='',
-                                                page=1, per_page=6):
+                                                page=1, per_page=6, random_seed=None):
         # Consulta SQL con orden explícito de columnas
         query = """
         SELECT SQL_CALC_FOUND_ROWS 
@@ -272,6 +272,11 @@ class ModelUser:
         if cambio:
             query += " AND c.cambio = %s"
             params.append(cambio)
+
+        # Selección aleatoria estable durante el día para los vehículos destacados
+        if random_seed is not None:
+            query += " ORDER BY RAND(%s)"
+            params.append(random_seed)
 
         # Paginación
         query += " LIMIT %s OFFSET %s"
