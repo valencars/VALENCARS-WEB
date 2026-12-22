@@ -1,69 +1,53 @@
 {% extends './plantillas/plantilla.html' %}
-{% block title %}Panel de administración{% endblock %}
+{% block title %}Añadir vehículo | VALENCARS{% endblock %}
 {% block main %}
-<div class="min-h-screen bg-white text-black">
-    <!-- Formulario -->
-    <section class="bg-gray-200 p-6 m-4 rounded-lg">
-        <h2 class="text-center font-bold text-lg mb-6">Formulario Coches</h2>
-        <form class="grid grid-cols-1 md:grid-cols-2 gap-4" action="/panel" method="POST" enctype="multipart/form-data" id="form-coche">
-            <input type="text" placeholder="Marca" class="p-2 rounded border" name="marca" required />
-            <input type="text" placeholder="Modelo" class="p-2 rounded border" name="modelo" required />
-            <select name="estado" class="p-2 rounded border" required>
-                <option value="">Selecciona estado</option>
-                <option value="nuevo">Nuevo</option>
-                <option value="usado">Usado</option>
-            </select>
-            <input type="number" placeholder="Precio Contado" class="p-2 rounded border" name="precio_contado" required />
-            <input type="number" placeholder="Precio Financiado" class="p-2 rounded border" name="precio_financiado" required />
-            <select id="yearSelect" name="ano" class="p-2 rounded border" required>
-                <option value="" disabled selected>Año</option>
-            </select>
-            <input type="number" placeholder="Consumo" class="p-2 rounded border" name="consumo" />
-            <select placeholder="Combustible" class="p-2 rounded border" name="combustible" required>
-                <option value="">Selecciona Combustible</option>
-                <option value="gasolina">Gasolina</option>
-                <option value="diesel">Diésel</option>
-                <option value="electrico">Eléctrico</option>
-                <option value="hibrido">Híbrido</option>
-                <option value="hibrido-enchufable">Híbrido enchufable</option>
-            </select>
-            <select name="cambio" class="p-2 rounded border" required>
-                <option value="">Selecciona Cambio</option>
-                <option value="manual">Manual</option>
-                <option value="automatico">Automático</option>
-            </select>
-            <input type="number" placeholder="Kilómetros" class="p-2 rounded border" name="kilometros" required />
-            <input type="number" placeholder="Puertas" class="p-2 rounded border" name="puertas" required />
-            <input type="number" placeholder="Plazas" class="p-2 rounded border" name="plazas" required />
-            <input type="number" placeholder="Motor" class="p-2 rounded border" name="motor" required />
-            <select name="tipo" class="p-2 rounded border" required>
-                <option value="">Selecciona tipo</option>
-                <option value="coche">Coche</option>
-                <option value="furgoneta">Furgoneta</option>
-                <option value="camion">Camion</option>
-            </select>
-            <textarea placeholder="Comentarios del anunciante" class="p-2 rounded border md:row-span-2 resize-none" name="comentario"></textarea>
-            
-            <!-- Input para imágenes con vista previa -->
-            <div class="col-span-full">
-                <label for="imagen-input" class="block mb-2">Subir imágenes:</label>
-                <p class="text-sm text-gray-600 mb-2">Después de seleccionarlas, arrástralas para cambiar el orden. También puedes usar las flechas. La primera imagen será la portada del vehículo.</p>
-                <input type="file" multiple name="fotos[]" id="imagen-input" class="block w-full text-sm text-gray-500
-                file:mr-4 file:py-2 file:px-4
-                file:rounded-full file:border-0
-                file:text-sm file:font-semibold
-                file:bg-black file:text-white
-                hover:file:bg-gray-800
-                transition" required>
-                
-                <!-- Contenedor para vista previa -->
-                <div id="preview-container" class="mt-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
-            </div>
-            
-            <button type="submit" class="col-span-full bg-black text-white px-4 py-2 rounded hover:bg-gray-800 transition">Enviar</button>
-        </form>
+<section class="admin-vehicle-page">
+  <div class="admin-vehicle-heading">
+    <div>
+      <p class="eyebrow dark">ÁREA PRIVADA · VALENCARS</p>
+      <h1>Añadir vehículo</h1>
+      <p>Completa la información del coche y prepara sus fotografías antes de publicarlo.</p>
+    </div>
+    <span class="admin-private-label"><i class="fa-solid fa-lock"></i> Solo administración</span>
+  </div>
+
+  <form class="admin-vehicle-form" action="/panel" method="POST" enctype="multipart/form-data" id="form-coche">
+    <section class="admin-form-section">
+      <div class="admin-form-section-heading"><span>01</span><div><h2>Datos del vehículo</h2><p>Información principal que aparecerá en el anuncio.</p></div></div>
+      <div class="admin-vehicle-fields">
+        <label class="admin-form-field"><span>Marca</span><input type="text" placeholder="Ej. Seat" name="marca" required></label>
+        <label class="admin-form-field"><span>Modelo</span><input type="text" placeholder="Ej. Ateca" name="modelo" required></label>
+        <label class="admin-form-field"><span>Estado</span><select name="estado" required><option value="">Selecciona estado</option><option value="nuevo">Nuevo</option><option value="usado">Usado</option></select></label>
+        <label class="admin-form-field"><span>Precio al contado (€)</span><input type="number" placeholder="Precio contado" name="precio_contado" required></label>
+        <label class="admin-form-field"><span>Precio financiado (€)</span><input type="number" placeholder="Precio financiado" name="precio_financiado" required></label>
+        <label class="admin-form-field"><span>Año</span><select id="yearSelect" name="ano" required><option value="" disabled selected>Año</option></select></label>
+        <label class="admin-form-field"><span>Consumo (L/100 km)</span><input type="number" step="0.1" placeholder="Consumo" name="consumo"></label>
+        <label class="admin-form-field"><span>Combustible</span><select name="combustible" required><option value="">Selecciona combustible</option><option value="gasolina">Gasolina</option><option value="diesel">Diésel</option><option value="electrico">Eléctrico</option><option value="hibrido">Híbrido</option><option value="hibrido-enchufable">Híbrido enchufable</option></select></label>
+        <label class="admin-form-field"><span>Cambio</span><select name="cambio" required><option value="">Selecciona cambio</option><option value="manual">Manual</option><option value="automatico">Automático</option></select></label>
+        <label class="admin-form-field"><span>Kilómetros</span><input type="number" placeholder="Kilómetros" name="kilometros" required></label>
+        <label class="admin-form-field"><span>Puertas</span><input type="number" placeholder="Puertas" name="puertas" required></label>
+        <label class="admin-form-field"><span>Plazas</span><input type="number" placeholder="Plazas" name="plazas" required></label>
+        <label class="admin-form-field"><span>Potencia (CV)</span><input type="number" placeholder="Motor" name="motor" required></label>
+        <label class="admin-form-field"><span>Tipo de vehículo</span><select name="tipo" required><option value="">Selecciona tipo</option><option value="coche">Coche</option><option value="furgoneta">Furgoneta</option><option value="camion">Camión</option></select></label>
+        <label class="admin-form-field admin-form-wide"><span>Descripción / comentarios del anunciante</span><textarea placeholder="Equipamiento, estado, extras y cualquier detalle importante..." name="comentario" rows="4"></textarea></label>
+      </div>
     </section>
-</div>
+
+    <section class="admin-form-section admin-upload-section">
+      <div class="admin-form-section-heading"><span>02</span><div><h2>Fotografías del vehículo</h2><p>Selecciona las imágenes y ordénalas antes de publicar. La primera será la portada.</p></div></div>
+      <label class="admin-upload-drop" for="imagen-input">
+        <i class="fa-regular fa-images"></i>
+        <strong>Seleccionar fotografías</strong>
+        <span>Elige varias imágenes desde tu ordenador</span>
+        <input type="file" multiple name="fotos[]" id="imagen-input" required>
+      </label>
+      <p class="admin-upload-hint"><i class="fa-solid fa-arrows-up-down-left-right"></i> Después de seleccionarlas, arrástralas para cambiar el orden o utiliza las flechas de cada foto.</p>
+      <div id="preview-container" class="admin-preview-grid"></div>
+    </section>
+    <div class="admin-form-actions"><p>Revisa los datos y el orden de las fotos antes de enviar.</p><button type="submit"><i class="fa-solid fa-cloud-arrow-up"></i> Guardar vehículo</button></div>
+  </form>
+</section>
+{% endblock %}
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
@@ -198,17 +182,6 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 </script>
-
 <style>
-    #preview-container div {
-        transition: all 0.3s ease;
-    }
-    #preview-container div:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-    }
-    #preview-container button:hover {
-        background-color: #dc2626;
-    }
+#preview-container div{transition:all .2s ease}#preview-container div:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.12)}#preview-container button:hover{filter:brightness(1.15)}
 </style>
-{% endblock %}
