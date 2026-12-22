@@ -338,3 +338,17 @@
  .card-more{font-size:12px}
  .text-link{font-size:12px}
 }
+
+
+/* Cabecera fija y compacta al desplazarse */
+.site-header{position:sticky;top:0;z-index:1000;transition:min-height .22s ease,height .22s ease,padding .22s ease,box-shadow .22s ease}
+.site-header.is-scrolled{height:68px;min-height:68px;padding-top:0;padding-bottom:0;box-shadow:0 5px 18px rgba(0,0,0,.18)}
+.site-header.is-scrolled .brand{font-size:21px;gap:10px}
+.site-header.is-scrolled .brand img{width:40px;height:40px}
+.site-header.is-scrolled .main-nav{gap:25px}
+@media(max-width:680px){
+ .site-header{position:sticky;top:0}
+ .site-header.is-scrolled{height:64px;min-height:64px}
+ .site-header.is-scrolled .brand{font-size:19px}
+ .site-header.is-scrolled .brand img{width:38px;height:38px}
+}
