@@ -376,3 +376,16 @@
 }
 .contact-info-item small{color:#8e6d2d}
 .contact-info-item a,.contact-info-item strong{color:#222}
+
+
+/* Ajuste de la tarjeta de contacto a gris neutro */
+.contact-info-card{
+  background:#d9d9d9;
+  border-color:#c8c8c8;
+}
+.contact-info-icon{
+  color:#98752f;
+  border-color:#b9b9b9;
+}
+.contact-info-item small{color:#806225}
+.contact-info-item a,.contact-info-item strong{color:#222}
