@@ -1,47 +1,47 @@
 {% extends './plantillas/plantilla.html' %}
 
-{% block title %}Mensajes de contacto{% endblock %}
+{% block title %}Solicitudes | Administración VALENCARS{% endblock %}
 
 {% block main %}
-<div class="container mx-auto mt-10">
-    <h1 class="flex justify-center items-center text-2xl font-bold mb-4">Mensajes Usuario</h1>
-    <div class="min-h-screen overflow-x-auto">
-        <table class="min-w-full bg-white border border-gray-300">
-            <thead class="bg-gray-100">
-                <tr>
-                    <th class="text-left px-4 py-2 border-b">ID</th>
-                    <th class="text-left px-4 py-2 border-b">Nombre</th>
-                    <th class="text-left px-4 py-2 border-b">Correo</th>
-                    <th class="text-left px-4 py-2 border-b">Telefono</th>
-                    <th class="text-left px-4 py-2 border-b">Motivo</th>
-                    <th class="text-left px-4 py-2 border-b">Descripción</th>
-                    <th class="text-center px-4 py-2 border-b">Eliminar</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% if mensajes %}
-                    {% for mensaje in mensajes %}
-                    <tr>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.0 }}</td>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.1 }}</td>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.2 }}</td>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.3 }}</td>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.4 }}</td>
-                        <td class="text-left px-4 py-2 border-b">{{ mensaje.5 }}</td>
-                        <td class="text-center px-4 py-2 border-b">
-                            <a href="/mensaje/{{ mensaje.0 }}" class="text-red-500 hover:text-red-700">Eliminar</a>
-                        </td>
-                    </tr>
-                    {% endfor %}
-                {% else %}
-                    <tr>
-                        <td colspan="6" class="text-center px-4 py-4 text-gray-500">
-                            No hay mensajes por mostrar.
-                        </td>
-                    </tr>
-                {% endif %}
-            </tbody>
-        </table>
+<section class="admin-requests-page">
+  <header class="admin-requests-heading">
+    <div>
+      <p class="eyebrow dark">ÁREA PRIVADA · VALENCARS</p>
+      <h1>Solicitudes recibidas</h1>
+      <p>Consulta los mensajes y peticiones que han enviado los clientes desde la web.</p>
     </div>
-</div>
+    <span class="admin-requests-count"><i class="fa-regular fa-envelope"></i> {{ mensajes|length }} mensajes</span>
+  </header>
+
+  {% if mensajes %}
+  <div class="admin-requests-table-wrap">
+    <table class="admin-requests-table">
+      <thead>
+        <tr><th>ID</th><th>Cliente</th><th>Contacto</th><th>Motivo</th><th>Mensaje</th><th>Acción</th></tr>
+      </thead>
+      <tbody>
+        {% for mensaje in mensajes %}
+        <tr>
+          <td><span class="admin-request-id">#{{ mensaje.0 }}</span></td>
+          <td class="admin-request-name">{{ mensaje.1 }}</td>
+          <td>
+            <div class="admin-request-contact"><a href="mailto:{{ mensaje.2 }}"><i class="fa-regular fa-envelope"></i>{{ mensaje.2 }}</a>
+            {% if mensaje.3 %}<a href="tel:{{ mensaje.3 }}"><i class="fa-solid fa-phone"></i>{{ mensaje.3 }}</a>{% endif %}</div>
+          </td>
+          <td><span class="admin-request-reason">{{ mensaje.4 }}</span></td>
+          <td class="admin-request-message">{{ mensaje.5 }}</td>
+          <td><a href="/mensaje/{{ mensaje.0 }}" class="admin-request-delete" onclick="return confirm('¿Quieres eliminar esta solicitud?')"><i class="fa-regular fa-trash-can"></i> Eliminar</a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="admin-requests-empty">
+    <span class="admin-requests-empty-icon"><i class="fa-regular fa-envelope-open"></i></span>
+    <h2>No hay solicitudes todavía</h2>
+    <p>Cuando un cliente envíe un mensaje desde la web, aparecerá aquí.</p>
+  </div>
+  {% endif %}
+</section>
 {% endblock %}
