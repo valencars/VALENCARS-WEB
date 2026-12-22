@@ -1,31 +1,64 @@
 {% extends './plantillas/plantilla.html' %}
-{% block title %}Vender tu coche{% endblock %}
+{% block title %}Vende tu coche | VALENCARS{% endblock %}
 {% block main %}
-<section class="bg-white text-black px-4 py-10 md:px-10 text-center">
-    <h2 class="text-2xl md:text-3xl font-bold">PASOS PARA VENDER TU COCHE</h2>
-    <hr class="w-2/3 md:w-1/3 mx-auto my-4 border-2 border-black">
+<section class="sell-hero">
+  <div class="sell-hero-inner">
+    <p class="eyebrow">VENDE TU COCHE CON VALENCARS</p>
+    <h1>Vender tu coche,<br><span>sin complicaciones.</span></h1>
+    <p>Te ofrecemos una tasación gratuita y nos encargamos de todo el proceso para que vender tu vehículo sea fácil.</p>
+    <a class="btn btn-gold" href="tel:962118240"><i class="fa-solid fa-phone"></i> Llamar al 962 118 240</a>
+  </div>
+</section>
 
-    <div class="max-w-4xl mx-auto text-left text-base md:text-xl leading-relaxed space-y-4 mt-6">
-        <p>– Acude a nuestro local ubicado en 
-            <a href="https://www.google.com/maps/search/?api=1&query=Av.+de+l'Equador,+56,+Benicalap,+46025+Valencia,+Valencia" target="_blank" rel="noopener noreferrer" class="text-blue-600 underline hover:text-blue-800">
-                Av. de l'Equador, 56, Benicalap, 46025 Valencia, Valencia
-            </a>
-
-        </p>
-        <p>– Olvídate de largas negociaciones: con nuestra <strong>tasación gratuita</strong> obtendrás una oferta justa en minutos.</p>
-        <p>– Nos encargamos de todo el proceso, desde la <strong>valoración hasta el cambio de titularidad</strong>, para que puedas vender tu coche sin complicaciones.</p>
-        <p>– También podemos tasar tu coche sin que vengas a nuestro local: <strong>envíanos fotos del vehículo</strong>.</p>
+<section class="sell-page">
+  <div class="sell-intro">
+    <div>
+      <p class="eyebrow dark">ASÍ DE FÁCIL</p>
+      <h2>¿Cómo vendemos tu coche?</h2>
     </div>
+    <p>Estamos a tu lado desde la primera valoración hasta el cambio de titularidad.</p>
+  </div>
 
-    <div class="w-full max-w-xl mx-auto h-[300px] md:h-[450px] mt-10 rounded-lg overflow-hidden shadow-lg">
-        <iframe  
-            title="Mapa con la ubicación del concesionario"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.3843552714265!2d-0.3938777846471743!3d39.495071571767515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604579125eb3f9%3A0x14c569861adcebdd!2sValencars%202000%20SL!5e0!3m2!1ses!2ses!4v1712574340501!5m2!1ses!2ses"
-            class="w-full h-full border-0"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
+  <div class="sell-steps">
+    <article class="sell-step">
+      <span class="sell-step-number">01</span>
+      <span class="sell-step-icon"><i class="fa-solid fa-car"></i></span>
+      <h3>Cuéntanos qué coche tienes</h3>
+      <p>Ven a nuestro concesionario o envíanos fotos del vehículo para empezar la valoración.</p>
+    </article>
+    <article class="sell-step">
+      <span class="sell-step-number">02</span>
+      <span class="sell-step-icon"><i class="fa-solid fa-euro-sign"></i></span>
+      <h3>Recibe tu tasación gratuita</h3>
+      <p>Valoramos tu coche y te hacemos una oferta justa, sin largas negociaciones.</p>
+    </article>
+    <article class="sell-step">
+      <span class="sell-step-number">03</span>
+      <span class="sell-step-icon"><i class="fa-solid fa-file-signature"></i></span>
+      <h3>Nos ocupamos del proceso</h3>
+      <p>Te acompañamos con los trámites, incluida la gestión del cambio de titularidad.</p>
+    </article>
+  </div>
+
+  <div class="sell-contact-banner">
+    <div>
+      <p class="eyebrow">EMPEZAMOS CUANDO QUIERAS</p>
+      <h2>¿Hablamos de tu coche?</h2>
+      <p>Llámanos o ven a visitarnos. Estaremos encantados de ayudarte.</p>
     </div>
+    <a class="btn btn-gold" href="tel:962118240"><i class="fa-solid fa-phone"></i> 962 118 240</a>
+  </div>
+
+  <div class="sell-location">
+    <div class="sell-location-copy">
+      <p class="eyebrow dark">VEN A VERNOS</p>
+      <h2>Estamos en Valencia.</h2>
+      <p>Av. de l'Equador, 56, Benicalap, 46025 Valencia.</p>
+      <a class="sell-map-link" href="https://www.google.com/maps/search/?api=1&query=Av.+de+l'Equador,+56,+Benicalap,+46025+Valencia,+Valencia" target="_blank" rel="noopener noreferrer">Cómo llegar <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+    </div>
+    <div class="sell-map">
+      <iframe title="Ubicación de VALENCARS" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.3843552714265!2d-0.3938777846471743!3d39.495071571767515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604579125eb3f9%3A0x14c569861adcebdd!2sValencars%202000%20SL!5e0!3m2!1ses!2ses!4v1712574340501!5m2!1ses!2ses" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
 </section>
 {% endblock %}
