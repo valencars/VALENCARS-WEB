@@ -725,3 +725,22 @@
 .featured-vehicle-grid .vehicle-card-footer{gap:8px;align-items:center}
 @media(max-width:1050px){.featured-vehicle-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.featured-vehicle-grid{grid-template-columns:1fr}.featured-vehicle-grid .vehicle-photo{height:230px}}
+
+
+/* Formulario de edición: mismo diseño que el alta */
+.admin-existing-photo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px;margin-top:8px}
+.admin-existing-photo{position:relative;min-width:0;overflow:hidden;border:1px solid #e3e3e3;background:#fafafa;transition:box-shadow .2s,transform .2s}
+.admin-existing-photo:hover{box-shadow:0 8px 22px rgba(0,0,0,.1);transform:translateY(-2px)}
+.admin-existing-photo.is-dragging{opacity:.4}
+.admin-existing-photo>img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#f3f3f3}
+.admin-existing-photo .etiqueta-portada{position:absolute;top:10px;left:10px;z-index:1;padding:6px 8px;background:#171717;color:#d2b36b;font-size:9px;font-weight:800;letter-spacing:.7px}
+.admin-existing-photo-footer{display:flex;align-items:center;justify-content:space-between;padding:9px 11px;color:#777;font-size:11px}
+.admin-existing-photo-footer button{display:grid;place-items:center;width:30px;height:30px;border:1px solid #eadada;background:#fff;color:#a33;cursor:pointer}
+.admin-existing-photo-footer button:hover{background:#a33;color:#fff}
+.admin-photo-status{min-height:18px;margin:0 0 12px;color:#38734b;font-size:12px}
+.admin-photo-status.is-error{color:#b33}
+.admin-no-photos{margin:0 0 16px;padding:20px;background:#fafafa;color:#777;font-size:13px;text-align:center;border:1px dashed #ddd}
+.admin-add-photos{margin-top:22px}
+.admin-edit-cancel{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border:1px solid #d5d5d5;background:#fff;color:#444;text-decoration:none;font-size:12px;font-weight:800}
+.admin-edit-cancel:hover{border-color:#171717;color:#171717}
+@media(max-width:600px){.admin-existing-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-actions .admin-edit-cancel{width:100%}}
