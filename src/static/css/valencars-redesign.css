@@ -118,3 +118,63 @@
 @media(max-width:680px){
   .about-page{grid-template-columns:1fr;padding:45px 22px;gap:26px}
 }
+
+
+/* Página de contacto: diseño completo coherente con VALENCARS */
+.contact-hero{
+  background:#141414;
+  color:#fff;
+  padding:68px clamp(24px,5vw,76px) 72px;
+}
+.contact-hero-inner{max-width:1320px;margin:0 auto}
+.contact-hero h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-1.8px;max-width:760px;margin:0 0 16px}
+.contact-hero-inner>p:last-child{font-size:16px;line-height:1.65;color:#c5c5c5;margin:0;max-width:560px}
+.contact-page{max-width:1440px;margin:0 auto;padding:58px clamp(24px,4vw,64px) 82px}
+.contact-intro{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:30px}
+.contact-intro h2{font-size:clamp(28px,3vw,38px);letter-spacing:-.8px;margin:0}
+.contact-intro>p{max-width:430px;color:#777;line-height:1.7;margin:0}
+.contact-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.85fr);gap:28px;align-items:start}
+.contact-form-card{border:1px solid #e7e7e7;padding:32px;background:#fff;box-shadow:0 12px 35px #00000008}
+.contact-form-card h3{font-size:22px;margin:0 0 7px}
+.contact-form-note{font-size:13px;color:#777;margin:0 0 25px}
+.contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.contact-field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.contact-field-wide{grid-column:1/-1}
+.contact-label{font-size:12px;font-weight:800;letter-spacing:.35px;color:#333}
+.contact-input{width:100%;min-height:48px;border:1px solid #dedede;background:#fafafa;padding:13px 14px;font:14px Arial,sans-serif;color:#222;border-radius:0;outline:none}
+.contact-input:focus{border-color:#b99545;background:#fff;box-shadow:0 0 0 3px #d8b15c22}
+.contact-textarea{height:125px;resize:vertical;line-height:1.5}
+.contact-counter{text-align:right;font-size:11px;color:#888}
+.contact-error{font-size:12px;color:#b42318}
+.contact-submit{margin-top:22px;min-width:180px;min-height:48px}
+.contact-side{display:flex;flex-direction:column;gap:18px}
+.contact-info-card{background:#151515;color:#fff;padding:24px 25px;display:flex;flex-direction:column;gap:22px}
+.contact-info-item{display:flex;align-items:center;gap:15px}
+.contact-info-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;color:var(--gold);border:1px solid #49402c;font-size:16px}
+.contact-info-item>div{display:flex;flex-direction:column;gap:5px}
+.contact-info-item small{font-size:10px;letter-spacing:1.4px;color:var(--gold);font-weight:800}
+.contact-info-item a,.contact-info-item strong{font-size:14px;line-height:1.45;color:#fff;font-weight:700}
+.contact-map{height:230px;overflow:hidden;background:#eee}
+.contact-map iframe{width:100%;height:100%;border:0;display:block}
+.contact-photo{height:190px;overflow:hidden;background:#eee}
+.contact-photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:900px){
+  .contact-layout{grid-template-columns:1fr}
+  .contact-side{display:grid;grid-template-columns:1fr 1fr}
+  .contact-info-card{grid-column:1/-1}
+  .contact-map,.contact-photo{height:210px}
+}
+@media(max-width:680px){
+  .contact-hero{padding:52px 22px 56px}
+  .contact-hero h1{letter-spacing:-1px}
+  .contact-page{padding:42px 18px 58px}
+  .contact-intro{display:block;margin-bottom:23px}
+  .contact-intro>p{margin-top:12px}
+  .contact-form-card{padding:22px 18px}
+  .contact-fields{grid-template-columns:1fr;gap:16px}
+  .contact-field-wide{grid-column:auto}
+  .contact-submit{width:100%}
+  .contact-side{display:flex}
+  .contact-map{height:220px}
+  .contact-photo{height:190px}
+}
