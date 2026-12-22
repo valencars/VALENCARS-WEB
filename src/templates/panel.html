@@ -48,6 +48,7 @@
 </section>
 {% endblock %}
 
+{% block scripts %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
     const imagenInput = document.getElementById('imagen-input');
@@ -82,18 +83,18 @@ document.addEventListener('DOMContentLoaded', function() {
         previewContainer.innerHTML = '';
         filesArray.forEach((item, index) => {
             const card = document.createElement('div');
-            card.className = 'relative group overflow-hidden rounded-lg shadow-md bg-white border border-gray-200 cursor-grab';
+            card.className = 'admin-photo-preview';
             card.draggable = true;
             card.dataset.fileId = item.id;
 
             const image = document.createElement('img');
             image.src = URL.createObjectURL(item.file);
             image.alt = item.file.name;
-            image.className = 'w-full h-40 object-cover';
+            image.className = 'admin-photo-preview-image';
             card.appendChild(image);
 
             const controls = document.createElement('div');
-            controls.className = 'absolute top-2 right-2 flex gap-1';
+            controls.className = 'admin-photo-preview-controls';
 
             const up = document.createElement('button');
             up.type = 'button';
@@ -115,7 +116,7 @@ document.addEventListener('DOMContentLoaded', function() {
             remove.type = 'button';
             remove.textContent = '×';
             remove.title = 'Quitar imagen';
-            remove.className = 'bg-red-600 text-white rounded-full w-7 h-7';
+            remove.className = 'remove-photo';
             remove.addEventListener('click', () => {
                 filesArray = filesArray.filter(file => file.id !== item.id);
                 updateFileInput();
@@ -126,23 +127,23 @@ document.addEventListener('DOMContentLoaded', function() {
             card.appendChild(controls);
 
             const footer = document.createElement('div');
-            footer.className = 'absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-2';
+            footer.className = 'admin-photo-preview-footer';
             const name = document.createElement('p');
-            name.className = 'text-white text-xs truncate';
+            name.className = 'admin-photo-preview-name';
             name.textContent = item.file.name;
             const label = document.createElement('p');
-            label.className = 'text-white text-xs font-semibold';
+            label.className = 'admin-photo-preview-label';
             label.textContent = index === 0 ? 'PORTADA' : 'Foto ' + (index + 1);
             footer.append(name, label);
             card.appendChild(footer);
 
             card.addEventListener('dragstart', () => {
                 draggedId = item.id;
-                card.classList.add('opacity-40');
+                card.classList.add('is-dragging');
             });
             card.addEventListener('dragend', () => {
                 draggedId = null;
-                card.classList.remove('opacity-40');
+                card.classList.remove('is-dragging');
                 filesArray = Array.from(previewContainer.children).map(el =>
                     filesArray.find(file => file.id === Number(el.dataset.fileId))
                 ).filter(Boolean);
@@ -173,6 +174,4 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<style>
-#preview-container div{transition:all .2s ease}#preview-container div:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(0,0,0,.12)}#preview-container button:hover{filter:brightness(1.15)}
-</style>
+{% endblock %}
