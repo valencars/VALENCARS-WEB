@@ -197,6 +197,26 @@ def catalogo():
             coche_list[6] = "img/no_image.jpg"
         coches_limpios.append(coche_list)
 
+    # Cargar en una sola consulta todas las fotos ordenadas de los vehículos de esta página
+    fotos_catalogo = {}
+    ids_coches = [coche[0] for coche in coches_limpios]
+    if ids_coches:
+        placeholders = ','.join(['%s'] * len(ids_coches))
+        cursor = db.connection.cursor()
+        cursor.execute(
+            f"SELECT coche_id, ruta FROM fotos WHERE coche_id IN ({placeholders}) ORDER BY coche_id, orden ASC, id ASC",
+            ids_coches
+        )
+        for coche_id, ruta in cursor.fetchall():
+            if ruta:
+                ruta_limpia = ruta.replace('\\\\', '/').replace('\\', '/')
+                fotos_catalogo.setdefault(coche_id, []).append(url_for('uploaded_file', filename=ruta_limpia))
+        cursor.close()
+
+    # Si un vehículo no tiene registros en la tabla de fotos, conservar su imagen principal
+    for coche in coches_limpios:
+        fotos_catalogo.setdefault(coche[0], [url_for('uploaded_file', filename=coche[6])])
+
     # Obtener opciones para filtros
     marcas = ModelUser.obtener_marcas_unicas(db)
     combustibles = ModelUser.obtener_combustibles_unicos(db)
@@ -205,6 +225,7 @@ def catalogo():
 
     return render_template("catalogo.html",
                         coches=coches_limpios,
+                        fotos_catalogo=fotos_catalogo,
                         marcas=marcas,
                         combustibles=combustibles,
                         tipos=tipos,

@@ -488,3 +488,40 @@
 @media(max-width:480px){
   .vehicle-card-footer .card-more{padding:10px 12px}
 }
+
+/* Galería rápida de fotografías en las tarjetas del catálogo */
+.vehicle-card{min-width:0}
+.vehicle-gallery{position:relative;touch-action:pan-y;cursor:default}
+.vehicle-gallery>img{transition:opacity .16s ease}
+.gallery-arrow{
+  position:absolute;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border:0;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:#171717;background:rgba(255,255,255,.94);
+  box-shadow:0 2px 12px rgba(0,0,0,.16);
+  cursor:pointer;opacity:0;transition:opacity .18s ease,background .18s ease;
+}
+.gallery-prev{left:12px}
+.gallery-next{right:12px}
+.vehicle-gallery:hover .gallery-arrow,.vehicle-gallery:focus-within .gallery-arrow{opacity:1}
+.gallery-arrow:hover{background:#fff}
+.gallery-indicators{
+  position:absolute;left:50%;bottom:11px;transform:translateX(-50%);
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  max-width:75%;overflow:hidden;padding:5px 8px;
+  border-radius:20px;background:rgba(0,0,0,.28);
+}
+.gallery-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.58);flex:0 0 auto}
+.gallery-dot.active{background:#fff;transform:scale(1.25)}
+.gallery-count{
+  position:absolute;right:10px;bottom:10px;padding:4px 7px;
+  border-radius:12px;background:rgba(0,0,0,.58);color:#fff;
+  font-size:10px;line-height:1.2;
+}
+@media(hover:none){
+  .gallery-arrow{opacity:1;width:32px;height:32px}
+}
+@media(max-width:680px){
+  .gallery-arrow{opacity:1}
+  .gallery-indicators{bottom:9px}
+}
