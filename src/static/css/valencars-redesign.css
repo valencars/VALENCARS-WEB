@@ -362,3 +362,17 @@
 }
 .trust-points div strong{color:#fff}
 .trust-points span{color:#d0d0d0}
+
+
+/* Aclarar la tarjeta de información de contacto */
+.contact-info-card{
+  background:#e8e5df;
+  color:#171717;
+  border:1px solid #d8d3ca;
+}
+.contact-info-icon{
+  color:#98752f;
+  border-color:#c8b98f;
+}
+.contact-info-item small{color:#8e6d2d}
+.contact-info-item a,.contact-info-item strong{color:#222}
