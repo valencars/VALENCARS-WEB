@@ -2,12 +2,12 @@
   <div class="home-finance-copy">
     <p class="eyebrow dark">FINANCIA A TU MEDIDA</p>
     <h2>Tu próximo coche,<br><span>en cuotas que encajan contigo.</span></h2>
-    <p>Descubre cuánto podrías pagar al mes. Elige la cantidad y el plazo, y calcula tu cuota en unos segundos.</p>
+    <p>Calcula tu cuota mensual en unos segundos. Tú eliges cuánto financiar y en cuánto tiempo.</p>
     <a class="btn btn-dark" href="{{ url_for('financiacion') }}">Calcular mi cuota <i class="fa-solid fa-arrow-right"></i></a>
   </div>
-  <div class="home-finance-visual">
+  <a class="home-finance-visual" href="{{ url_for('financiacion') }}" aria-label="Abrir el simulador de financiación">
     <div class="home-finance-icon"><i class="fa-solid fa-calculator"></i></div>
-    <div><span>SIMULADOR DE FINANCIACIÓN</span><strong>Haz tus números.</strong><small>Claro, rápido y a tu ritmo.</small></div>
+    <div class="home-finance-visual-copy"><span>SIMULADOR DE FINANCIACIÓN</span><strong>Haz tus números.</strong><small>Claro, rápido y a tu ritmo.</small><b>ABRIR CALCULADORA <i class="fa-solid fa-arrow-right"></i></b></div>
     <i class="fa-solid fa-arrow-up-right-from-square home-finance-arrow"></i>
-  </div>
+  </a>
 </section><section class="split-cta"><div class="sell-panel"><p class="eyebrow">¿QUIERES VENDER TU COCHE?</p><h2>Nosotros te ayudamos.</h2><p>Valoramos tu vehículo y te ofrecemos una solución.</p><a class="btn btn-gold" href="{{ url_for('vender') }}">Quiero vender mi coche</a></div><div class="contact-panel"><p class="eyebrow dark">¿HABLAMOS?</p><h2>Estamos aquí para ayudarte.</h2><p>Contacta con nuestro equipo y resolveremos tus dudas.</p><a class="btn btn-dark" href="{{ url_for('contacto') }}">Contactar</a> <a class="whatsapp-link" href="https://wa.me/34962118240"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a></div></section>{% endblock %}
