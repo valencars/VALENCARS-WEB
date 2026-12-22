@@ -152,7 +152,31 @@ def inicio():
         coche = list(coche)
         coche[6] = coche[6].replace("\\\\", "/") if coche[6] else None
         coches_inicio.append(coche)
-    return render_template("inicio.html", coches=coches_inicio)
+
+    # Cargar las fotografías de cada vehículo destacado para reutilizar la galería del catálogo
+    fotos_inicio = {}
+    ids_coches = [coche[0] for coche in coches_inicio]
+    if ids_coches:
+        placeholders = ','.join(['%s'] * len(ids_coches))
+        cursor = db.connection.cursor()
+        cursor.execute(
+            f"SELECT coche_id, ruta FROM fotos WHERE coche_id IN ({placeholders}) ORDER BY coche_id, orden ASC, id ASC",
+            ids_coches
+        )
+        for coche_id, ruta in cursor.fetchall():
+            if ruta:
+                ruta_limpia = ruta.replace('\\\\', '/').replace('\\', '/')
+                fotos_inicio.setdefault(coche_id, []).append(url_for('uploaded_file', filename=ruta_limpia))
+        cursor.close()
+
+    for coche in coches_inicio:
+        if not fotos_inicio.get(coche[0]):
+            if coche[6]:
+                fotos_inicio[coche[0]] = [url_for('uploaded_file', filename=coche[6])]
+            else:
+                fotos_inicio[coche[0]] = [url_for('static', filename='img/no_image.jpg')]
+
+    return render_template("inicio.html", coches=coches_inicio, fotos_inicio=fotos_inicio)
 
 @app.route("/catalogo", methods=["GET", "POST"])
 def catalogo():
