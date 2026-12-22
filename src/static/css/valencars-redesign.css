@@ -264,3 +264,6 @@
 .finance-disclaimer{font-size:12px;line-height:1.7;color:#888;max-width:950px;margin:20px 0 0}
 @media(max-width:800px){.finance-layout{grid-template-columns:1fr}.finance-heading{display:block}.finance-heading>p{margin-top:12px}}
 @media(max-width:680px){.finance-hero{padding:55px 22px 60px}.finance-hero h1{letter-spacing:-1.2px}.finance-page{padding:42px 18px 58px}.finance-controls,.finance-result{padding:23px 20px}.finance-monthly strong{font-size:46px}}
+
+.car-finance-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:15px 18px;border:1px solid #b99545;color:#8e6d2d;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.25px;transition:background .2s,color .2s}
+.car-finance-link:hover{background:#171717;color:#d2b36b}
