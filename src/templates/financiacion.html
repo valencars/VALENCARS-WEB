@@ -17,7 +17,7 @@
     <div class="finance-controls">
       <div class="finance-field">
         <label for="finance-amount">Cantidad a financiar</label>
-        <div class="finance-input-wrap"><input id="finance-amount" type="number" min="1000" max="100000" step="500" value="12000"><span>€</span></div>
+        <div class="finance-input-wrap"><input id="finance-amount" type="number" min="1000" max="100000" step="1" value="12000" inputmode="numeric"><span>€</span></div>
       </div>
       <div class="finance-field">
         <label for="finance-term">Plazo de financiación</label>
@@ -49,23 +49,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const params = new URLSearchParams(window.location.search);
   const importeInicial = Number(params.get('importe'));
   if (Number.isFinite(importeInicial) && importeInicial >= 1000 && importeInicial <= 100000) amount.value = importeInicial;
-  const euro = value => new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
-  function calculate(){
-    const principal = Math.min(100000, Math.max(1000, Number(amount.value) || 1000));
+
+  const euro = value => new Intl.NumberFormat('es-ES', {
+    style: 'currency', currency: 'EUR', maximumFractionDigits: 0
+  }).format(value);
+
+  function calculate(normalizeAmount = false) {
+    const rawAmount = amount.value.trim();
+    if (rawAmount === '') return;
+    const enteredAmount = Number(rawAmount);
+    if (!Number.isFinite(enteredAmount)) return;
+
+    const principal = Math.min(100000, Math.max(1000, enteredAmount));
     const months = Number(term.value);
-    const annualRate = 8.9; // Tipo de ejemplo provisional, no mostrado en el simulador.
-    const r = annualRate / 100 / 12;
-    const payment = r === 0 ? principal / months : principal * r / (1 - Math.pow(1 + r, -months));
-    amount.value = principal;
+    const annualRate = 8.9; // Tipo provisional interno, no mostrado en el simulador.
+    const monthlyRate = annualRate / 100 / 12;
+    const payment = monthlyRate === 0
+      ? principal / months
+      : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+
+    if (normalizeAmount) amount.value = principal;
     monthly.textContent = euro(payment);
     summaryAmount.textContent = euro(principal);
     summaryTerm.textContent = months + ' meses';
     termRange.value = months;
   }
-    [amount,term,termRange].forEach(el => {el.addEventListener('input', () => {
-    if (el === termRange) term.value = termRange.value;
-    calculate();
-  });el.addEventListener('change',calculate);});
+
+  amount.addEventListener('input', () => calculate(false));
+  amount.addEventListener('change', () => calculate(true));
+  amount.addEventListener('blur', () => calculate(true));
+
+  [term, termRange].forEach(el => {
+    el.addEventListener('input', () => {
+      if (el === termRange) term.value = termRange.value;
+      calculate(true);
+    });
+    el.addEventListener('change', () => calculate(true));
+  });
+
   calculate();
 });
 </script>
