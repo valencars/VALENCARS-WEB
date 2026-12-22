@@ -20,8 +20,7 @@
         <label class="admin-form-field"><span>Estado</span><select name="estado" required><option value="">Selecciona estado</option><option value="nuevo">Nuevo</option><option value="usado">Usado</option></select></label>
         <label class="admin-form-field"><span>Precio al contado (€)</span><input type="number" placeholder="Precio contado" name="precio_contado" required></label>
         <label class="admin-form-field"><span>Precio financiado (€)</span><input type="number" placeholder="Precio financiado" name="precio_financiado" required></label>
-        <label class="admin-form-field"><span>Año</span><select id="yearSelect" name="ano" required><option value="" disabled selected>Año</option></select></label>
-        <label class="admin-form-field"><span>Consumo (L/100 km)</span><input type="number" step="0.1" placeholder="Consumo" name="consumo"></label>
+        <label class="admin-form-field"><span>Año</span><input type="number" min="1900" max="2035" placeholder="Ej. 2020" name="ano" required></label>
         <label class="admin-form-field"><span>Combustible</span><select name="combustible" required><option value="">Selecciona combustible</option><option value="gasolina">Gasolina</option><option value="diesel">Diésel</option><option value="electrico">Eléctrico</option><option value="hibrido">Híbrido</option><option value="hibrido-enchufable">Híbrido enchufable</option></select></label>
         <label class="admin-form-field"><span>Cambio</span><select name="cambio" required><option value="">Selecciona cambio</option><option value="manual">Manual</option><option value="automatico">Automático</option></select></label>
         <label class="admin-form-field"><span>Kilómetros</span><input type="number" placeholder="Kilómetros" name="kilometros" required></label>
@@ -172,14 +171,6 @@ document.addEventListener('DOMContentLoaded', function() {
             imagenInput.focus();
         }
     });
-
-    const select = document.getElementById("yearSelect");
-    for (let year = 2025; year >= 2000; year--) {
-        const option = document.createElement("option");
-        option.value = year;
-        option.textContent = year;
-        select.appendChild(option);
-    }
 });
 </script>
 <style>
