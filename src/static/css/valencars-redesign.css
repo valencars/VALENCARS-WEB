@@ -326,3 +326,15 @@
  .site-footer .footer-bottom{grid-template-columns:1fr;gap:12px;font-size:12px}
  .site-footer .footer-brand{grid-column:auto}
 }
+
+
+/* Dar más presencia a los botones de navegación y llamadas a la acción */
+.btn{padding:17px 25px;font-size:13px;letter-spacing:.65px;min-height:48px}
+.card-more{font-size:12px;padding-top:14px}
+.text-link{font-size:13px}
+.pagination a{font-size:13px;padding:11px 15px}
+@media(max-width:680px){
+ .btn{padding:16px 22px;font-size:12px;min-height:46px}
+ .card-more{font-size:12px}
+ .text-link{font-size:12px}
+}
