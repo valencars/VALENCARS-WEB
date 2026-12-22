@@ -650,3 +650,35 @@
 .admin-form-actions button:hover{background:#98752f;border-color:#98752f}
 @media(max-width:850px){.admin-vehicle-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-form-section{padding:24px}}
 @media(max-width:600px){.admin-vehicle-page{padding:36px 16px 50px}.admin-vehicle-heading{align-items:flex-start;flex-direction:column}.admin-private-label{order:-1}.admin-form-section{padding:20px 16px}.admin-vehicle-fields{grid-template-columns:1fr;gap:15px}.admin-form-wide{grid-column:auto}.admin-form-actions{align-items:stretch;flex-direction:column;padding:18px}.admin-form-actions button{width:100%}.admin-preview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Listado de vehículos del área privada */
+.admin-stock-page{width:min(1440px,100%);margin:0 auto;padding:48px clamp(18px,4vw,56px) 72px;box-sizing:border-box}
+.admin-stock-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin:0 0 30px}
+.admin-stock-heading .eyebrow{margin:0 0 10px}
+.admin-stock-heading h1{margin:0 0 8px;font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.8px;color:#171717}
+.admin-stock-heading>div>p:last-child{margin:0;color:#777;font-size:14px;line-height:1.5}
+.admin-stock-add{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 18px;background:#171717;border:1px solid #171717;color:#fff;text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap;transition:background .2s,border-color .2s}
+.admin-stock-add:hover{background:#98752f;border-color:#98752f;color:#fff}
+.admin-stock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:start}
+.admin-stock-card{min-width:0;overflow:hidden;background:#fff;border:1px solid #e6e6e6;box-shadow:0 7px 24px rgba(0,0,0,.045)}
+.admin-stock-image-wrap{position:relative;width:100%;height:auto;aspect-ratio:16/10;overflow:hidden;background:#f7f7f7}
+.admin-stock-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center;background:#f7f7f7}
+.admin-stock-price{position:absolute;left:12px;bottom:12px;padding:7px 10px;background:#171717;color:#fff;font-size:13px;font-weight:800}
+.admin-stock-card-body{padding:18px}
+.admin-stock-card-body h2{margin:0 0 14px;color:#171717;font-size:19px;line-height:1.3}
+.admin-stock-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px;color:#777;font-size:12px}
+.admin-stock-specs span{display:flex;align-items:center;gap:7px;min-width:0}
+.admin-stock-specs i{width:14px;color:#a18448;text-align:center}
+.admin-stock-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:15px;border-top:1px solid #eee}
+.admin-stock-actions form{margin:0}
+.admin-stock-edit,.admin-stock-delete{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 13px;border:1px solid #dedede;background:#fff;color:#222;text-decoration:none;font-size:11px;font-weight:800;cursor:pointer}
+.admin-stock-edit:hover{border-color:#171717;background:#171717;color:#fff}
+.admin-stock-delete{border-color:#eadada;color:#a33}
+.admin-stock-delete:hover{border-color:#a33;background:#a33;color:#fff}
+.admin-stock-empty{grid-column:1/-1;padding:55px 20px;text-align:center;background:#fff;border:1px solid #e6e6e6}
+.admin-stock-empty>i{font-size:34px;color:#b99545}
+.admin-stock-empty h2{margin:15px 0 7px;font-size:21px}
+.admin-stock-empty p{margin:0 0 20px;color:#777;font-size:13px}
+@media(max-width:980px){.admin-stock-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.admin-stock-page{padding:34px 15px 50px}.admin-stock-heading{align-items:flex-start;flex-direction:column}.admin-stock-grid{grid-template-columns:1fr;gap:16px}.admin-stock-image-wrap{aspect-ratio:16/9}.admin-stock-card-body{padding:16px}}
