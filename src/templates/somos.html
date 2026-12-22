@@ -1,1 +1,13 @@
-{% extends './plantillas/plantilla.html' %}{% block title %}Quiénes somos | VALENCARS{% endblock %}{% block main %}<section class="page-hero"><p class="eyebrow">CONÓCENOS</p><h1>Más de 30 años<br>en el mundo del motor.</h1><p>Experiencia, cercanía y pasión por encontrar el vehículo adecuado para cada persona.</p></section><section class="about-page"><div><p class="eyebrow dark">QUIÉNES SOMOS</p><h2>Un equipo a tu lado.</h2><p>En Valencars tenemos más de 30 años de experiencia en la compra y venta de coches de segunda mano y vehículos industriales de ocasión y seminuevos en toda España. Nuestro equipo trabaja para ofrecerte un trato cercano y un servicio cuidado en cada paso.</p><a class="btn btn-dark" href="{{ url_for('catalogo') }}">Ver vehículos</a></div><img src="{{ url_for('static', filename='img/imagen_somos.webp') }}" alt="Instalaciones VALENCARS"></section>{% endblock %}
+{% extends './plantillas/plantilla.html' %}{% block title %}Quiénes somos | VALENCARS<section class="about-location">
+  <div class="about-location-copy">
+    <p class="eyebrow dark">ESTAMOS EN VALENCIA</p>
+    <h2>Ven a conocernos.</h2>
+    <p>Estamos en Benicalap, Valencia. Estaremos encantados de recibirte, enseñarte nuestros vehículos y ayudarte a encontrar el que mejor encaje contigo.</p>
+    <div class="about-location-address"><i class="fa-solid fa-location-dot"></i><span>Av. de Ecuador 56 · Benicalap, Valencia</span></div>
+    <a class="btn btn-dark" href="https://www.google.com/maps/dir/?api=1&destination=Av.+de+Ecuador+56,+Benicalap,+Valencia" target="_blank" rel="noopener">Cómo llegar <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="about-location-map">
+    <iframe title="Ubicación de VALENCARS en Benicalap, Valencia" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.3843552714265!2d-0.3938777846471743!3d39.495071571767515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604579125eb3f9%3A0x14c569861adcebdd!2sValencars%202000%20SL!5e0!3m2!1ses!2ses!4v1712574340501!5m2!1ses!2ses" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+</section>
+{% endblock %}{% block main %}<section class="page-hero"><p class="eyebrow">CONÓCENOS</p><h1>Más de 30 años<br>en el mundo del motor.</h1><p>Experiencia, cercanía y pasión por encontrar el vehículo adecuado para cada persona.</p></section><section class="about-page"><div><p class="eyebrow dark">QUIÉNES SOMOS</p><h2>Un equipo a tu lado.</h2><p>En Valencars tenemos más de 30 años de experiencia en la compra y venta de coches de segunda mano y vehículos industriales de ocasión y seminuevos en toda España. Nuestro equipo trabaja para ofrecerte un trato cercano y un servicio cuidado en cada paso.</p><a class="btn btn-dark" href="{{ url_for('catalogo') }}">Ver vehículos</a></div><img src="{{ url_for('static', filename='img/imagen_somos.webp') }}" alt="Instalaciones VALENCARS"></section>{% endblock %}
