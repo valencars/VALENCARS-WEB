@@ -424,3 +424,13 @@
   .about-location-map{height:250px}
   .about-location-copy .btn{width:100%}
 }
+
+
+/* Jerarquía de información en las tarjetas del catálogo */
+.vehicle-title{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin:0 0 10px}
+.vehicle-title>span{font-size:11px;color:#777;font-weight:700;letter-spacing:.35px;text-transform:uppercase}
+.vehicle-title h3{font-size:19px;line-height:1.2;margin:0}
+.vehicle-info .vehicle-specs{display:flex;flex-wrap:wrap;gap:12px;color:#777;font-size:10px;margin:0 0 13px}
+.vehicle-info .vehicle-specs span{white-space:nowrap}
+.vehicle-info .vehicle-specs i{font-size:10px;margin-right:3px}
+@media(max-width:480px){.vehicle-title{gap:6px}.vehicle-title h3{font-size:18px}}
