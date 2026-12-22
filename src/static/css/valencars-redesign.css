@@ -433,3 +433,23 @@
 .vehicle-info .vehicle-specs span{white-space:nowrap}
 .vehicle-info .vehicle-specs i{font-size:13px;margin-right:5px;color:#777}
 @media(max-width:480px){.vehicle-title h3{font-size:19px}.vehicle-info .vehicle-specs{font-size:12px;gap:9px 12px}.vehicle-info .vehicle-specs i{font-size:12px}}
+
+/* Marco uniforme para las fotos de los vehículos: imagen completa y proporción común */
+.vehicle-photo{
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  background:#f4f4f4;
+}
+.vehicle-photo img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  object-position:center;
+}
