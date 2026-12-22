@@ -1,77 +1,82 @@
 {% extends './plantillas/plantilla.html' %}
-{% block title %}Contacto{% endblock %}
+{% block title %}Contacto | VALENCARS{% endblock %}
 {% block main %}
-  <div class="p-6 md:p-10 text-center">
-    <h2 class="text-3xl font-bold mb-4">Contacto valencars</h2>
-    <hr class="border-black mb-6 border-2" />
-    
-    <form action="/contacto" method="POST" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
-      {{ form.hidden_tag() }}
-      <div class="flex flex-col">
-        {{ form.nombre.label(class="text-left mb-1") }}
-        {{ form.nombre(class="border p-3 w-full rounded-md", placeholder="Nombre") }}
-        {% for error in form.nombre.errors %}
-            <span style="color:red;">{{ error }}</span>
-        {% endfor %}
-      </div>
-      <div class="flex flex-col">
-        {{ form.email.label(class="text-left mb-1") }}
-        {{ form.email(class="border p-3 w-full rounded-md", placeholder="Correo Electrónico") }}
-        {% for error in form.email.errors %}
-            <span style="color:red;">{{ error }}</span>
-        {% endfor %}
-      </div>
-      <div class="flex flex-col">
-        {{ form.telefono.label(class="text-left mb-1") }}
-        {{ form.telefono(class="border p-3 w-full rounded-md", placeholder="Teléfono") }}
-        {% for error in form.telefono.errors %}
-            <span style="color:red;">{{ error }}</span>
-        {% endfor %}
-      </div>
-      <div class="flex flex-col">
-        {{ form.motivo.label(class="text-left mb-1") }}
-        {{ form.motivo(class="border p-3 w-full rounded-md") }}
-      </div>
-      <div class="flex flex-col md:col-span-2">
-        {{ form.descripcion.label(class_="text-left mb-1") }}
-        {{ form.descripcion(class_="border p-3 w-full h-28 resize-none rounded-md", placeholder="Descripción del motivo", id="descripcion") }}
-        <div class="text-right text-sm text-gray-500 mt-1">
-          <span id="contador">0</span>/200 caracteres
-        </div>
-      </div>
-      {{ form.csrf_token }}
-      
-      
-      {{ form.enviar(class="bg-black text-white px-6 py-3 rounded-md text-lg border border-black hover:bg-blue-600 hover:text-white cursor-pointer transition-colors duration-300 ease-in-out") }}
-
-    </form>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-      <div class="w-full h-72 md:h-96 rounded-md overflow-hidden shadow-lg">
-        <iframe title="Mapa con la ubicación del concesionario" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.3843552714265!2d-0.3938777846471743!3d39.495071571767515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604579125eb3f9%3A0x14c569861adcebdd!2sValencars%202000%20SL!5e0!3m2!1ses!2ses!4v1712574340501!5m2!1ses!2ses" class="border-0 w-full h-full" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-      </div>
-      <div class="w-full h-72 md:h-96 rounded-md overflow-hidden shadow-lg">
-        <img src="/static/img/contacto.webp" alt="Foto" class="w-full h-full object-cover rounded-md" />
-      </div>
-    </div>
+<section class="contact-hero">
+  <div class="contact-hero-inner">
+    <p class="eyebrow">ESTAMOS PARA AYUDARTE</p>
+    <h1>Hablemos de tu próximo coche.</h1>
+    <p>Cuéntanos qué necesitas. Estaremos encantados de atenderte.</p>
   </div>
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const descripcionInput = document.getElementById('descripcion');
-      const contador = document.getElementById('contador');
-      const maxCaracteres = 200;
+</section>
 
-      descripcionInput.addEventListener('input', () => {
-        const caracteresActuales = descripcionInput.value.length;
-        contador.textContent = caracteresActuales;
+<section class="contact-page">
+  <div class="contact-intro">
+    <div>
+      <p class="eyebrow dark">CONTACTO VALENCARS</p>
+      <h2>¿En qué podemos ayudarte?</h2>
+    </div>
+    <p>Ven a visitarnos, llámanos o envíanos tu consulta. Te responderemos lo antes posible.</p>
+  </div>
 
-        // Cambiar el color si se excede el límite
-        if (caracteresActuales > maxCaracteres) {
-          contador.classList.add('text-red-500');
-        } else {
-          contador.classList.remove('text-red-500');
-        }
-      });
-    });
-  </script>
+  <div class="contact-layout">
+    <div class="contact-form-card">
+      <h3>Envíanos un mensaje</h3>
+      <p class="contact-form-note">Rellena el formulario y nos pondremos en contacto contigo.</p>
+      <form action="{{ url_for('contacto') }}" method="POST" class="contact-form" id="contacto-form">
+        {{ form.hidden_tag() }}
+        <div class="contact-fields">
+          <div class="contact-field">
+            {{ form.nombre.label(class_="contact-label") }}
+            {{ form.nombre(class_="contact-input", placeholder="Tu nombre") }}
+            {% for error in form.nombre.errors %}<span class="contact-error">{{ error }}</span>{% endfor %}
+          </div>
+          <div class="contact-field">
+            {{ form.email.label(class_="contact-label") }}
+            {{ form.email(class_="contact-input", placeholder="Tu correo electrónico") }}
+            {% for error in form.email.errors %}<span class="contact-error">{{ error }}</span>{% endfor %}
+          </div>
+          <div class="contact-field">
+            {{ form.telefono.label(class_="contact-label") }}
+            {{ form.telefono(class_="contact-input", placeholder="Tu teléfono") }}
+            {% for error in form.telefono.errors %}<span class="contact-error">{{ error }}</span>{% endfor %}
+          </div>
+          <div class="contact-field">
+            {{ form.motivo.label(class_="contact-label") }}
+            {{ form.motivo(class_="contact-input") }}
+          </div>
+          <div class="contact-field contact-field-wide">
+            {{ form.descripcion.label(class_="contact-label") }}
+            {{ form.descripcion(class_="contact-input contact-textarea", placeholder="Cuéntanos brevemente en qué podemos ayudarte", id="descripcion", maxlength="200") }}
+            <div class="contact-counter"><span id="contador">0</span>/200</div>
+          </div>
+        </div>
+        {{ form.enviar(class_="btn btn-dark contact-submit") }}
+      </form>
+    </div>
+
+    <aside class="contact-side">
+      <div class="contact-info-card">
+        <div class="contact-info-item"><span class="contact-info-icon"><i class="fa-solid fa-phone"></i></span><div><small>LLÁMANOS</small><a href="tel:962118240">962 118 240</a></div></div>
+        <div class="contact-info-item"><span class="contact-info-icon"><i class="fa-solid fa-location-dot"></i></span><div><small>VEN A VERNOS</small><strong>Av. de Ecuador 56 · Benicalap, Valencia</strong></div></div>
+        <div class="contact-info-item"><span class="contact-info-icon"><i class="fa-regular fa-clock"></i></span><div><small>HORARIO</small><strong>L–V 9:30–14:00 / 16:30–20:00<br>S 10:00–14:00</strong></div></div>
+      </div>
+      <div class="contact-map">
+        <iframe title="Ubicación de VALENCARS" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3111.3843552714265!2d-0.3938777846471743!3d39.495071571767515!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd604579125eb3f9%3A0x14c569861adcebdd!2sValencars%202000%20SL!5e0!3m2!1ses!2ses!4v1712574340501!5m2!1ses!2ses" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="contact-photo"><img src="{{ url_for('static', filename='img/contacto.webp') }}" alt="Instalaciones de VALENCARS"></div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const descripcionInput = document.getElementById('descripcion');
+  const contador = document.getElementById('contador');
+  if (!descripcionInput || !contador) return;
+  const actualizarContador = () => { contador.textContent = descripcionInput.value.length; };
+  descripcionInput.addEventListener('input', actualizarContador);
+  actualizarContador();
+});
+</script>
 {% endblock %}
