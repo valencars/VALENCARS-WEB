@@ -62,11 +62,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const principal = Math.min(100000, Math.max(1000, enteredAmount));
     const months = Number(term.value);
-    const annualRate = 8.9; // Tipo provisional interno, no mostrado en el simulador.
-    const monthlyRate = annualRate / 100 / 12;
-    const payment = monthlyRate === 0
-      ? principal / months
-      : principal * monthlyRate / (1 - Math.pow(1 + monthlyRate, -months));
+    // Coeficientes facilitados por VALENCARS para cada plazo.
+    const coefficients = {
+      36: 0.035531,
+      48: 0.027675,
+      60: 0.022781,
+      72: 0.019917,
+      84: 0.017906,
+      96: 0.016444,
+      108: 0.015373,
+      120: 0.014587
+    };
+    const payment = principal * coefficients[months];
 
     if (normalizeAmount) amount.value = principal;
     monthly.textContent = euro(payment);
