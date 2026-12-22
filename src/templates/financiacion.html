@@ -54,6 +54,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const total = document.getElementById('finance-total');
   const summaryAmount = document.getElementById('finance-summary-amount');
   const summaryTerm = document.getElementById('finance-summary-term');
+  const params = new URLSearchParams(window.location.search);
+  const importeInicial = Number(params.get('importe'));
+  if (Number.isFinite(importeInicial) && importeInicial >= 1000 && importeInicial <= 100000) amount.value = importeInicial;
   const euro = value => new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(value);
   function calculate(){
     const principal = Math.min(100000, Math.max(1000, Number(amount.value) || 1000));
