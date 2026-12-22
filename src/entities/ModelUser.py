@@ -345,7 +345,7 @@ class ModelUser:
         params = (
             datos['marca'], datos['modelo'], datos['estado'],
             datos['precio_contado'], datos['precio_financiado'],
-            datos['ano'], datos['consumo'], datos['combustible'],
+            datos['ano'], None, datos['combustible'],
             datos['cambio'], datos['kilometros'], datos['puertas'],
             datos['plazas'], datos['motor'], datos['comentario'],datos['tipo'],coche_id
         )
