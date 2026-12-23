@@ -11,7 +11,7 @@
     <span class="admin-private-label"><i class="fa-solid fa-lock"></i> Vehículo #{{ coche.0 }}</span>
   </header>
 
-  <form class="admin-vehicle-form" action="/panel/editar/{{ coche.0 }}" method="POST" enctype="multipart/form-data">
+  <form class="admin-vehicle-form" action="/panel/editar/{{ coche.0 }}" method="POST" enctype="multipart/form-data" id="form-editar-coche">
     <section class="admin-form-section">
       <div class="admin-form-section-heading"><span>01</span><div><h2>Datos del vehículo</h2><p>Modifica la información que aparecerá en el anuncio.</p></div></div>
       <div class="admin-vehicle-fields">
@@ -46,22 +46,23 @@
     </section>
 
     <section class="admin-form-section admin-upload-section">
-      <div class="admin-form-section-heading"><span>02</span><div><h2>Fotografías del vehículo</h2><p>Arrastra las fotos para cambiar su orden. La primera será la portada del anuncio.</p></div></div>
+      <div class="admin-form-section-heading"><span>02</span><div><h2>Fotografías del vehículo</h2><p>Arrastra las fotos o usa las flechas para cambiar su orden. La primera será la portada al guardar los cambios.</p></div></div>
+      <input type="hidden" name="orden_fotos" id="orden-fotos" value="">
       <p id="orden-estado" class="admin-photo-status" role="status" aria-live="polite"></p>
       <div id="fotos-ordenables" class="admin-existing-photo-grid">
         {% for foto in fotos %}
         <div class="admin-existing-photo foto-ordenable" data-foto-id="{{ foto[0] }}" draggable="true">
           {% if loop.first %}<span class="etiqueta-portada">PORTADA</span>{% endif %}
-          <img src="{{ url_for('uploaded_file', filename=foto[2]) }}" alt="Foto {{ loop.index }} del vehículo" loading="lazy">
-          <div class="admin-existing-photo-footer"><span>☰ Foto {{ loop.index }}</span><button type="button" onclick="eliminarFoto('{{ foto[0] }}')" aria-label="Eliminar foto" title="Eliminar foto"><i class="fa-regular fa-trash-can"></i></button></div>
+          <img src="{{ url_for('uploaded_file', filename=foto[2]) }}" alt="Foto {{ loop.index }} del vehículo" loading="lazy" draggable="false">
+          <div class="admin-existing-photo-footer"><span>Foto {{ loop.index }}</span></div>
         </div>
         {% endfor %}
       </div>
-      {% if not fotos %}<p class="admin-no-photos">Este vehículo todavía no tiene fotografías.</p>{% endif %}
+      <p id="sin-fotos" class="admin-no-photos" {% if fotos %}hidden{% endif %}>Este vehículo todavía no tiene fotografías.</p>
       <label class="admin-upload-drop admin-add-photos" for="imagen">
         <i class="fa-regular fa-images"></i>
         <strong>Añadir más fotografías</strong>
-        <span>Selecciona una o varias imágenes desde tu ordenador</span>
+        <span>Selecciona una o varias imágenes desde tu ordenador. Aparecerán junto a las fotos actuales.</span>
         <input type="file" id="imagen" multiple name="fotos[]" accept="image/*">
       </label>
     </section>
@@ -74,79 +75,165 @@
   </form>
 </section>
 
+{% endblock %}
+
+{% block scripts %}
 <script>
-const contenedorFotos = document.getElementById('fotos-ordenables');
-const estadoOrden = document.getElementById('orden-estado');
-let fotoArrastrada = null;
-function actualizarPortada() {
-    if (!contenedorFotos) return;
-    contenedorFotos.querySelectorAll('.foto-ordenable').forEach((tarjeta, indice) => {
-        const etiqueta = tarjeta.querySelector('.etiqueta-portada');
-        if (etiqueta) etiqueta.remove();
-        if (indice === 0) {
-            const badge = document.createElement('span');
-            badge.className = 'etiqueta-portada';
-            badge.textContent = 'PORTADA';
-            tarjeta.appendChild(badge);
-        }
-        const nombre = tarjeta.querySelector('.admin-existing-photo-footer span');
-        if (nombre) nombre.textContent = '☰ Foto ' + (indice + 1);
-    });
-}
-if (contenedorFotos) {
-    let ordenOriginal = [];
-    contenedorFotos.addEventListener('dragstart', (event) => {
-        const tarjeta = event.target.closest('.foto-ordenable');
-        if (!tarjeta) return;
-        ordenOriginal = Array.from(contenedorFotos.querySelectorAll('.foto-ordenable'));
-        fotoArrastrada = tarjeta;
-        event.dataTransfer.effectAllowed = 'move';
-        event.dataTransfer.setData('text/plain', tarjeta.dataset.fotoId);
-        tarjeta.classList.add('is-dragging');
-    });
-    contenedorFotos.addEventListener('dragover', (event) => {
-        event.preventDefault();
-        const destino = event.target.closest('.foto-ordenable');
-        if (!fotoArrastrada || !destino || destino === fotoArrastrada) return;
-        const caja = destino.getBoundingClientRect();
-        const despues = event.clientX > caja.left + caja.width / 2;
-        contenedorFotos.insertBefore(fotoArrastrada, despues ? destino.nextSibling : destino);
-    });
-    contenedorFotos.addEventListener('dragend', async () => {
-        if (!fotoArrastrada) return;
-        fotoArrastrada.classList.remove('is-dragging');
-        fotoArrastrada = null;
-        actualizarPortada();
-        const fotoIds = Array.from(contenedorFotos.querySelectorAll('.foto-ordenable')).map(tarjeta => Number(tarjeta.dataset.fotoId));
-        if (fotoIds.every((id, indice) => ordenOriginal[indice]?.dataset.fotoId === String(id))) return;
-        estadoOrden.textContent = 'Guardando nuevo orden…';
-        estadoOrden.classList.remove('is-error');
-        try {
-            const respuesta = await fetch('{{ url_for("ordenar_fotos", coche_id=coche[0]) }}', {
-                method: 'POST', headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({foto_ids: fotoIds})
-            });
-            const resultado = await respuesta.json();
-            if (!respuesta.ok || !resultado.success) throw new Error(resultado.error || 'Error al guardar');
-            estadoOrden.textContent = 'Orden guardado. La primera foto ya es la portada.';
-        } catch (error) {
-            ordenOriginal.forEach(tarjeta => contenedorFotos.appendChild(tarjeta));
-            actualizarPortada();
-            estadoOrden.textContent = 'No se pudo guardar el orden. Se ha restaurado el orden anterior.';
-            estadoOrden.classList.add('is-error');
-        }
-    });
-    actualizarPortada();
-}
-function eliminarFoto(fotoId) {
-    if(confirm('¿Estás seguro de eliminar esta foto?')) {
-        fetch('/panel/eliminar-foto/' + fotoId, {method: 'DELETE'})
-        .then(response => {
-            if (response.ok) location.reload();
-            else if (response.status === 401) window.location.href = '{{ url_for("login") }}';
-            else alert('No se pudo eliminar la foto.');
-        }).catch(() => alert('No se pudo conectar con el servidor.'));
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('form-editar-coche');
+    const gallery = document.getElementById('fotos-ordenables');
+    const input = document.getElementById('imagen');
+    const order = document.getElementById('orden-fotos');
+    const status = document.getElementById('orden-estado');
+    const empty = document.getElementById('sin-fotos');
+    const save = form.querySelector('button[type="submit"]');
+    let photos = Array.from(gallery.querySelectorAll('[data-foto-id]'), card => ({
+        id: Number(card.dataset.fotoId), src: card.querySelector('img').src
+    }));
+    let dragged = null;
+    let pending = false;
+
+    function sync() {
+        const transfer = new DataTransfer();
+        let newIndex = 0;
+        const manifest = photos.map(photo => {
+            if (photo.file) {
+                transfer.items.add(photo.file);
+                return 'new:' + newIndex++;
+            }
+            return 'existing:' + photo.id;
+        });
+        input.files = transfer.files;
+        order.value = JSON.stringify(manifest);
     }
-}
+
+    function changed() {
+        sync();
+        render();
+        status.classList.remove('is-error');
+        status.textContent = 'Guarda los cambios para aplicar el nuevo orden.';
+    }
+
+    function move(photo, index) {
+        const from = photos.indexOf(photo);
+        if (pending || from < 0 || index < 0 || index >= photos.length || from === index) return;
+        photos.splice(from, 1);
+        photos.splice(index, 0, photo);
+        changed();
+    }
+
+    function button(symbol, title, action, disabled = false, extraClass = '') {
+        const control = document.createElement('button');
+        control.type = 'button';
+        control.textContent = symbol;
+        control.title = title;
+        control.setAttribute('aria-label', title);
+        control.className = extraClass;
+        control.disabled = disabled || pending;
+        control.addEventListener('click', action);
+        return control;
+    }
+
+    async function remove(photo) {
+        if (pending) return;
+        if (!photo.file) {
+            if (!confirm('¿Eliminar esta foto definitivamente del anuncio?')) return;
+            pending = true;
+            save.disabled = true;
+            input.disabled = true;
+            render();
+            try {
+                const response = await fetch('/panel/eliminar-foto/' + photo.id, {method: 'DELETE'});
+                const result = await response.json();
+                if (!response.ok || !result.success) throw new Error('No se pudo eliminar');
+            } catch (error) {
+                status.textContent = 'No se pudo eliminar la foto. Inténtalo de nuevo.';
+                status.classList.add('is-error');
+                return;
+            } finally {
+                pending = false;
+                save.disabled = false;
+                input.disabled = false;
+                render();
+            }
+        } else {
+            URL.revokeObjectURL(photo.src);
+        }
+        photos = photos.filter(item => item !== photo);
+        changed();
+    }
+
+    function render() {
+        gallery.replaceChildren();
+        empty.hidden = photos.length > 0;
+        photos.forEach((photo, index) => {
+            const card = document.createElement('div');
+            card.className = 'admin-existing-photo foto-ordenable';
+            card.draggable = !pending;
+            const image = document.createElement('img');
+            image.src = photo.src;
+            image.alt = photo.file ? photo.file.name : 'Foto ' + (index + 1) + ' del vehículo';
+            image.draggable = false;
+            card.appendChild(image);
+            if (index === 0) {
+                const badge = document.createElement('span');
+                badge.className = 'etiqueta-portada';
+                badge.textContent = 'PORTADA';
+                card.appendChild(badge);
+            }
+            const footer = document.createElement('div');
+            footer.className = 'admin-existing-photo-footer';
+            const name = document.createElement('span');
+            name.textContent = 'Foto ' + (index + 1) + (photo.file ? ' · Nueva' : '');
+            const controls = document.createElement('div');
+            controls.className = 'admin-edit-photo-controls';
+            controls.append(
+                button('←', 'Mover a la izquierda', () => move(photo, index - 1), index === 0),
+                button('→', 'Mover a la derecha', () => move(photo, index + 1), index === photos.length - 1),
+                button('×', photo.file ? 'Quitar foto nueva' : 'Eliminar foto', () => remove(photo), false, 'admin-photo-remove')
+            );
+            footer.append(name, controls);
+            card.appendChild(footer);
+            card.addEventListener('dragstart', event => {
+                if (pending) { event.preventDefault(); return; }
+                dragged = photo;
+                event.dataTransfer.effectAllowed = 'move';
+                event.dataTransfer.setData('text/plain', String(index));
+                card.classList.add('is-dragging');
+            });
+            card.addEventListener('dragover', event => {
+                if (!dragged || dragged === photo || pending) return;
+                event.preventDefault();
+                event.dataTransfer.dropEffect = 'move';
+                card.classList.add('is-drop-target');
+            });
+            card.addEventListener('dragleave', () => card.classList.remove('is-drop-target'));
+            card.addEventListener('drop', event => {
+                event.preventDefault();
+                const source = dragged;
+                dragged = null;
+                if (source && source !== photo) move(source, photos.indexOf(photo));
+            });
+            card.addEventListener('dragend', () => {
+                dragged = null;
+                gallery.querySelectorAll('.is-dragging, .is-drop-target').forEach(el => el.classList.remove('is-dragging', 'is-drop-target'));
+            });
+            gallery.appendChild(card);
+        });
+    }
+
+    input.addEventListener('change', () => {
+        for (const file of Array.from(input.files)) {
+            photos.push({file, src: URL.createObjectURL(file)});
+        }
+        changed();
+    });
+    form.addEventListener('submit', event => {
+        if (pending) { event.preventDefault(); return; }
+        sync();
+    });
+    render();
+    sync();
+});
 </script>
 {% endblock %}

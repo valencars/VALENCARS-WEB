@@ -759,3 +759,14 @@
 #preview-container .admin-photo-preview-footer p{margin:0;color:white;font-size:10px;line-height:1.45}
 #preview-container .admin-photo-preview-footer p:last-child{font-weight:800;letter-spacing:.6px}
 .admin-upload-drop input[type=file]{max-width:100%;padding:8px;border:1px solid #ddd;background:#fff}
+
+/* Galería unificada de fotos antiguas y nuevas al editar un vehículo. */
+.admin-existing-photo.foto-ordenable{cursor:grab}
+.admin-existing-photo.foto-ordenable.is-drop-target{outline:2px solid #b89a56;outline-offset:2px}
+.admin-existing-photo-footer{gap:6px;flex-wrap:wrap}
+.admin-edit-photo-controls{display:flex;gap:4px;margin-left:auto}
+.admin-edit-photo-controls button{border:1px solid #ddd;background:#171717;color:#fff;font-size:16px;border-radius:2px}
+.admin-edit-photo-controls button:not(:disabled):hover{background:#404040;color:#fff}
+.admin-edit-photo-controls button:disabled{opacity:.3;cursor:not-allowed}
+.admin-edit-photo-controls button.admin-photo-remove{background:#a33;border-color:#a33}
+#sin-fotos[hidden]{display:none}

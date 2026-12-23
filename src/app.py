@@ -10,6 +10,8 @@ from werkzeug.utils import secure_filename
 from flask_toastr import Toastr
 import os
 import shutil
+import json
+from uuid import uuid4
 from datetime import date
 
 
@@ -270,36 +272,62 @@ def editar_coche(coche_id):
         return redirect(url_for('login'))
     if request.method == 'POST':
         datos = request.form.to_dict()
-        fotos = request.files.getlist('fotos[]')
-
-        carpeta_final = os.path.join(DISCO_RENDER, 'uploads', str(coche_id))
-        os.makedirs(carpeta_final, exist_ok=True)
-
+        fotos = [foto for foto in request.files.getlist('fotos[]') if foto and foto.filename]
+        orden_enviado = request.form.get('orden_fotos')
         cursor = db.connection.cursor()
-        for foto in fotos:
-            if foto and foto.filename != '':
-                filename = secure_filename(foto.filename)
-                ruta_destino = os.path.join(carpeta_final, filename)
-
+        archivos_guardados = []
+        try:
+            cursor.execute("SELECT id FROM fotos WHERE coche_id = %s ORDER BY orden, id", (coche_id,))
+            ids_existentes = [row[0] for row in cursor.fetchall()]
+            referencias = {'existing:' + str(foto_id): foto_id for foto_id in ids_existentes}
+            nuevas_claves = ['new:' + str(i) for i in range(len(fotos))]
+            claves_esperadas = list(referencias) + nuevas_claves
+            if orden_enviado:
                 try:
-                    foto.save(ruta_destino)
-                except Exception as e:
-                    print(f"Error guardando imagen: {e}")
+                    orden = json.loads(orden_enviado)
+                except (ValueError, TypeError):
+                    orden = None
+                if (not isinstance(orden, list) or
+                        not all(isinstance(clave, str) for clave in orden) or
+                        len(orden) != len(claves_esperadas) or
+                        set(orden) != set(claves_esperadas)):
+                    return "El orden de fotos no coincide con el vehículo. Vuelve a abrir la edición e inténtalo de nuevo.", 400
+            else:
+                orden = claves_esperadas
 
-                # Guardamos la ruta relativa desde el disco para url_for('static', ...)
-                ruta_relativa = os.path.join(str(coche_id), filename).replace('\\', '/')
-
-                cursor.execute("SELECT COALESCE(MAX(orden), -1) + 1 FROM fotos WHERE coche_id = %s", (coche_id,))
-                siguiente_orden = cursor.fetchone()[0]
+            carpeta_final = os.path.join(DISCO_RENDER, 'uploads', str(coche_id))
+            os.makedirs(carpeta_final, exist_ok=True)
+            for i, foto in enumerate(fotos):
+                filename = uuid4().hex + os.path.splitext(secure_filename(foto.filename))[1][:15]
+                ruta_destino = os.path.join(carpeta_final, filename)
+                archivos_guardados.append(ruta_destino)
+                foto.save(ruta_destino)
+                ruta_relativa = f'{coche_id}/{filename}'
                 cursor.execute(
                     "INSERT INTO fotos (coche_id, ruta, orden) VALUES (%s, %s, %s)",
-                    (coche_id, ruta_relativa, siguiente_orden)
+                    (coche_id, ruta_relativa, orden.index(nuevas_claves[i]))
                 )
+                referencias[nuevas_claves[i]] = cursor.lastrowid
 
-        db.connection.commit()
-        ModelUser.actualizar_coche(db, coche_id, datos, fotos)
+            for posicion, clave in enumerate(orden):
+                cursor.execute("UPDATE fotos SET orden = %s WHERE id = %s AND coche_id = %s",
+                               (posicion, referencias[clave], coche_id))
+
+            # actualizar_coche confirma en la misma conexión los datos y las fotos.
+            ModelUser.actualizar_coche(db, coche_id, datos, fotos)
+        except Exception:
+            db.connection.rollback()
+            for ruta in archivos_guardados:
+                try:
+                    os.remove(ruta)
+                except OSError:
+                    pass
+            app.logger.exception("No se pudo actualizar el vehículo y sus fotos")
+            return "No se pudieron guardar los cambios. Vuelve a intentarlo.", 500
+        finally:
+            cursor.close()
         flash('Coche actualizado correctamente', 'success')
-        return redirect(url_for('panel'))
+        return redirect(url_for('ver_vehiculos'))
 
     else:
         coche = ModelUser.obtener_coche_por_id(db, coche_id)
