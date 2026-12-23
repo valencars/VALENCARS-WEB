@@ -5,7 +5,7 @@
   <div class="finance-hero-inner">
     <p class="eyebrow">FINANCIACIÓN VALENCARS</p>
     <h1>Tu próximo coche,<br><span>a tu manera.</span></h1>
-    <p>Calcula una cuota mensual orientativa ajustando el importe y el plazo que mejor encajen contigo.</p>
+    <p>Calcula una cuota mensual orientativa ajustando el precio, la entrada y el plazo que mejor encajen contigo.</p>
   </div>
 </section>
 <section class="finance-page">
@@ -16,8 +16,12 @@
   <div class="finance-layout">
     <div class="finance-controls">
       <div class="finance-field">
-        <label for="finance-amount">Cantidad a financiar</label>
+        <label for="finance-amount">Precio del vehículo</label>
         <div class="finance-input-wrap"><input id="finance-amount" type="number" min="1000" max="100000" step="1" value="12000" inputmode="numeric"><span>€</span></div>
+      </div>
+      <div class="finance-field">
+        <label for="finance-entry">Entrada (opcional)</label>
+        <div class="finance-input-wrap"><input id="finance-entry" type="number" min="0" max="12000" step="1" value="0" inputmode="numeric"><span>€</span></div>
       </div>
       <div class="finance-field">
         <label for="finance-term">Plazo de financiación</label>
@@ -28,8 +32,8 @@
     </div>
     <aside class="finance-result">
       <p class="eyebrow">TU CUOTA ESTIMADA</p>
-      <div class="finance-monthly"><strong id="finance-monthly">248 €</strong><span>/ mes</span></div>
-      <div class="finance-result-line"><span>Importe solicitado</span><strong id="finance-summary-amount">12.000 €</strong></div>
+      <div class="finance-monthly"><strong id="finance-monthly">273 €</strong><span>/ mes</span></div>
+      <div class="finance-result-line"><span>Cantidad a financiar</span><strong id="finance-summary-amount">12.000 €</strong></div>
       <div class="finance-result-line"><span>Plazo</span><strong id="finance-summary-term">60 meses</strong></div>
       <a class="btn btn-gold finance-contact" href="{{ url_for('contacto') }}">Consultar financiación <i class="fa-solid fa-arrow-right"></i></a>
     </aside>
@@ -41,6 +45,7 @@
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   const amount = document.getElementById('finance-amount');
+  const entry = document.getElementById('finance-entry');
   const term = document.getElementById('finance-term');
   const termRange = document.getElementById('finance-term-range');
   const monthly = document.getElementById('finance-monthly');
@@ -54,44 +59,61 @@ document.addEventListener('DOMContentLoaded', () => {
     style: 'currency', currency: 'EUR', maximumFractionDigits: 0
   }).format(value);
 
-  function calculate(normalizeAmount = false) {
-    const rawAmount = amount.value.trim();
-    if (rawAmount === '') return;
-    const enteredAmount = Number(rawAmount);
-    if (!Number.isFinite(enteredAmount)) return;
+  // Coeficientes facilitados por VALENCARS para cada plazo.
+  const coefficients = {
+    36: 0.035531,
+    48: 0.027675,
+    60: 0.022781,
+    72: 0.019917,
+    84: 0.017906,
+    96: 0.016444,
+    108: 0.015373,
+    120: 0.014587
+  };
 
-    const principal = Math.min(100000, Math.max(1000, enteredAmount));
+  function calculate(normalize = false) {
+    const rawPrice = amount.value.trim();
+    const enteredPrice = rawPrice === '' ? NaN : Number(rawPrice);
+    const enteredEntry = entry.value.trim() === '' ? 0 : Number(entry.value);
     const months = Number(term.value);
-    // Coeficientes facilitados por VALENCARS para cada plazo.
-    const coefficients = {
-      36: 0.035531,
-      48: 0.027675,
-      60: 0.022781,
-      72: 0.019917,
-      84: 0.017906,
-      96: 0.016444,
-      108: 0.015373,
-      120: 0.014587
-    };
-    const payment = principal * coefficients[months];
-
-    if (normalizeAmount) amount.value = principal;
-    monthly.textContent = euro(payment);
-    summaryAmount.textContent = euro(principal);
-    summaryTerm.textContent = months + ' meses';
     termRange.value = months;
+    summaryTerm.textContent = months + ' meses';
+
+    if (!Number.isFinite(enteredPrice) || !Number.isFinite(enteredEntry)) {
+      monthly.textContent = '—';
+      summaryAmount.textContent = '—';
+      return;
+    }
+    const price = Math.min(100000, Math.max(1000, enteredPrice));
+    const deposit = Math.min(price, Math.max(0, enteredEntry));
+    entry.max = price;
+    if (normalize) {
+      amount.value = price;
+      entry.value = deposit;
+    } else if (price !== enteredPrice || deposit !== enteredEntry) {
+      // No mostrar una cuota para importes no válidos mientras se escriben.
+      monthly.textContent = '—';
+      summaryAmount.textContent = '—';
+      return;
+    }
+    const principal = price - deposit;
+    monthly.textContent = euro(principal * coefficients[months]);
+    summaryAmount.textContent = euro(principal);
   }
 
-  amount.addEventListener('input', () => calculate(false));
-  amount.addEventListener('change', () => calculate(true));
-  amount.addEventListener('blur', () => calculate(true));
+  [amount, entry].forEach(el => {
+    el.addEventListener('input', () => calculate(false));
+    el.addEventListener('change', () => calculate(true));
+    el.addEventListener('blur', () => calculate(true));
+  });
 
   [term, termRange].forEach(el => {
-    el.addEventListener('input', () => {
+    const updateTerm = () => {
       if (el === termRange) term.value = termRange.value;
-      calculate(true);
-    });
-    el.addEventListener('change', () => calculate(true));
+      calculate(false);
+    };
+    el.addEventListener('input', updateTerm);
+    el.addEventListener('change', updateTerm);
   });
 
   calculate();
