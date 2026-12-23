@@ -179,7 +179,8 @@ def inicio():
             else:
                 fotos_inicio[coche[0]] = [url_for('static', filename='img/no_image.jpg')]
 
-    return render_template("inicio.html", coches=coches_inicio, fotos_inicio=fotos_inicio)
+    marcas = ModelUser.obtener_marcas_unicas(db)
+    return render_template("inicio.html", coches=coches_inicio, fotos_inicio=fotos_inicio, marcas=marcas)
 
 @app.route("/catalogo", methods=["GET", "POST"])
 def catalogo():
