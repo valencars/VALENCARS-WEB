@@ -1,4 +1,4 @@
-from flask import Flask, app, request, jsonify, render_template, redirect, url_for,flash, make_response, current_app,send_from_directory
+from flask import Flask, app, request, jsonify, render_template, redirect, url_for,flash, make_response, current_app,send_from_directory,send_file,abort
 from numpy import imag
 from forms import loginform, contactsForm, registerform
 from flask_login import LoginManager, login_user, logout_user, current_user, login_required
@@ -6,6 +6,7 @@ from config import config
 from flask_mysqldb import MySQL
 from entities.ModelUser import ModelUser
 from utils.security import Security
+from utils.ficha_pdf import create_vehicle_pdf
 from werkzeug.utils import secure_filename
 from flask_toastr import Toastr
 import os
@@ -143,6 +144,25 @@ def coche(id):
     
     return render_template("coche.html", datos=datos, images=imagenes_limpias)
 
+
+
+@app.route("/coche/<int:id>/ficha.pdf", methods=["GET"])
+def ficha_vehiculo(id):
+    coche = ModelUser.obtener_coche(db, id)
+    if not coche or not coche[0]:
+        abort(404)
+    datos = dict(zip(coche[1], coche[0]))
+    fotos = ModelUser.obtener_fotos(db, id) or []
+    pdf = create_vehicle_pdf(
+        datos, fotos, os.path.join(DISCO_RENDER, "uploads"),
+        os.path.join(app.static_folder, "img", "logo.webp"),
+        os.path.join(app.static_folder, "img", "no_image.webp"),
+    )
+    nombre = secure_filename(f"VALENCARS-{datos.get('marca', '')}-{datos.get('modelo', '')}-{id}") or f"VALENCARS-{id}"
+    respuesta = send_file(pdf, mimetype="application/pdf", as_attachment=True,
+                          download_name=f"{nombre}.pdf", max_age=0)
+    respuesta.headers["Cache-Control"] = "no-store"
+    return respuesta
 
 
 @app.route("/", methods=["GET"])

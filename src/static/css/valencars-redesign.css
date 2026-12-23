@@ -831,3 +831,5 @@
   .quick-search form{grid-template-columns:1fr;padding:18px;gap:14px}
   .quick-search + .section{padding-top:36px}
 }
+
+.car-pdf-link{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:12px;padding:15px 18px;border:1px solid #111;color:#111;background:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.25px;text-align:center;transition:background .2s,color .2s}.car-pdf-link:hover,.car-pdf-link:focus-visible{background:#171717;color:#fff}.car-pdf-link:focus-visible{outline:2px solid #b99545;outline-offset:3px}
