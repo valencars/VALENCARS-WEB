@@ -7,6 +7,10 @@ from flask_mysqldb import MySQL
 from entities.ModelUser import ModelUser
 from utils.security import Security
 from utils.ficha_pdf import create_vehicle_pdf
+from utils.gallery_thumbnails import cached_thumbnail, source_photo
+from io import BytesIO
+from hashlib import sha256
+from PIL import Image
 from werkzeug.utils import secure_filename
 from flask_toastr import Toastr
 import os
@@ -43,7 +47,24 @@ def load_user(id):
         
 @app.route('/uploads/<path:filename>')
 def uploaded_file(filename):
-    return send_from_directory('/var/data/uploads', filename)
+    return send_from_directory(os.path.join(DISCO_RENDER, 'uploads'), filename)
+
+
+@app.route('/miniaturas/<path:filename>')
+def gallery_thumbnail(filename):
+    source = source_photo(os.path.join(DISCO_RENDER, 'uploads'), filename)
+    if source is None:
+        abort(404)
+    try:
+        stat = source.stat()
+        data = cached_thumbnail(str(source), stat.st_mtime_ns, stat.st_size)
+    except (OSError, ValueError, Image.DecompressionBombError):
+        # An unsupported or damaged original must not break the gallery.
+        return redirect(url_for('uploaded_file', filename=filename))
+    return send_file(BytesIO(data), mimetype='image/jpeg',
+                     download_name='miniatura.jpg', conditional=True,
+                     etag=sha256(data).hexdigest(), max_age=0,
+                     last_modified=stat.st_mtime)
 
 @app.route("/solicitudes", methods=["GET"])
 def solicitudes():
@@ -136,7 +157,7 @@ def coche(id):
         return redirect(url_for("home"))
 
     imagenes_limpias = [
-    (f[0].replace("\\", "/") if f[0] else "img/no_image.jpg")
+    (f[0].replace("\\", "/") if f[0] else None)
     for f in obtener_fotos
     ]
 
