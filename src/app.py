@@ -7,7 +7,7 @@ from flask_mysqldb import MySQL
 from entities.ModelUser import ModelUser
 from utils.security import Security
 from utils.ficha_pdf import create_vehicle_pdf
-from utils.gallery_thumbnails import cached_thumbnail, source_photo
+from utils.gallery_thumbnails import cached_card_photo, cached_thumbnail, source_photo
 from io import BytesIO
 from hashlib import sha256
 from PIL import Image
@@ -65,6 +65,32 @@ def gallery_thumbnail(filename):
                      download_name='miniatura.jpg', conditional=True,
                      etag=sha256(data).hexdigest(), max_age=0,
                      last_modified=stat.st_mtime)
+
+@app.route('/fotos-tarjeta/<path:filename>')
+def card_photo(filename):
+    source = source_photo(os.path.join(DISCO_RENDER, 'uploads'), filename)
+    if source is None:
+        abort(404)
+    try:
+        stat = source.stat()
+        data = cached_card_photo(str(source), stat.st_mtime_ns, stat.st_size)
+    except (OSError, ValueError, Image.DecompressionBombError):
+        # Unsupported inputs retain the original. No upload is rewritten.
+        return uploaded_file(filename)
+    if data is None:
+        # Keep small/already optimized or transparent/animated originals intact.
+        return uploaded_file(filename)
+    return send_file(BytesIO(data), mimetype='image/jpeg',
+                     download_name='foto-tarjeta.jpg', conditional=True,
+                     etag=sha256(data).hexdigest(), max_age=0,
+                     last_modified=stat.st_mtime)
+
+
+def card_photo_url(filename):
+    if not filename:
+        return url_for('static', filename='img/no_image.webp')
+    return url_for('card_photo', filename=filename.replace('\\\\', '/').replace('\\', '/'))
+
 
 @app.route("/solicitudes", methods=["GET"])
 def solicitudes():
@@ -191,11 +217,7 @@ def inicio():
     resultado = ModelUser.obtener_coches_con_foto_principal_paginados(
         db, page=1, per_page=4, random_seed=int(date.today().strftime("%Y%m%d"))
     )
-    coches_inicio = []
-    for coche in resultado["coches"]:
-        coche = list(coche)
-        coche[6] = coche[6].replace("\\\\", "/") if coche[6] else None
-        coches_inicio.append(coche)
+    coches_inicio = [list(coche) for coche in resultado["coches"]]
 
     # Cargar las fotografías de cada vehículo destacado para reutilizar la galería del catálogo
     fotos_inicio = {}
@@ -209,16 +231,12 @@ def inicio():
         )
         for coche_id, ruta in cursor.fetchall():
             if ruta:
-                ruta_limpia = ruta.replace('\\\\', '/').replace('\\', '/')
-                fotos_inicio.setdefault(coche_id, []).append(url_for('uploaded_file', filename=ruta_limpia))
+                fotos_inicio.setdefault(coche_id, []).append(card_photo_url(ruta))
         cursor.close()
 
     for coche in coches_inicio:
         if not fotos_inicio.get(coche[0]):
-            if coche[6]:
-                fotos_inicio[coche[0]] = [url_for('uploaded_file', filename=coche[6])]
-            else:
-                fotos_inicio[coche[0]] = [url_for('static', filename='img/no_image.jpg')]
+            fotos_inicio[coche[0]] = [card_photo_url(coche[6])]
 
     marcas = ModelUser.obtener_marcas_unicas(db)
     return render_template("inicio.html", coches=coches_inicio, fotos_inicio=fotos_inicio, marcas=marcas)
@@ -256,15 +274,7 @@ def catalogo():
         per_page=per_page
     )
 
-    # Procesar imágenes
-    coches_limpios = []
-    for coche_tuple in coches_data['coches']:
-        coche_list = list(coche_tuple)
-        if coche_list[6]:  # ruta está en la posición 6
-            coche_list[6] = coche_list[6].replace('\\', '/')
-        else:
-            coche_list[6] = "img/no_image.jpg"
-        coches_limpios.append(coche_list)
+    coches_limpios = [list(coche) for coche in coches_data['coches']]
 
     # Cargar en una sola consulta todas las fotos ordenadas de los vehículos de esta página
     fotos_catalogo = {}
@@ -278,13 +288,12 @@ def catalogo():
         )
         for coche_id, ruta in cursor.fetchall():
             if ruta:
-                ruta_limpia = ruta.replace('\\\\', '/').replace('\\', '/')
-                fotos_catalogo.setdefault(coche_id, []).append(url_for('uploaded_file', filename=ruta_limpia))
+                fotos_catalogo.setdefault(coche_id, []).append(card_photo_url(ruta))
         cursor.close()
 
     # Si un vehículo no tiene registros en la tabla de fotos, conservar su imagen principal
     for coche in coches_limpios:
-        fotos_catalogo.setdefault(coche[0], [url_for('uploaded_file', filename=coche[6])])
+        fotos_catalogo.setdefault(coche[0], [card_photo_url(coche[6])])
 
     # Obtener opciones para filtros
     marcas = ModelUser.obtener_marcas_unicas(db)
